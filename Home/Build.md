@@ -3,9 +3,7 @@ MIAOW was developed using Synopsys VCS. As such the majority of the infrastructu
 The following commands show how one can build MIAOW and its associated testbench.
 
     cd src/verilog/tb
- 
     make clean
-
     make compile
 
 To perform hardware analysis such as area and power, a separate set of scripts is needed. **TO BE UPDATED**
