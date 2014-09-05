@@ -13,7 +13,7 @@ MIAOW is licensed under the 3-clause BSD license.
 MIAOW can be used under a variety of situations, some straightforward and others not so. Documentation is split across both this wiki as well as third party links where relevant.
 
 ## Basic
-* Architecture
+* [Architecture](https://github.com/VerticalResearchGroup/miaow/wiki/Architecture)
 * [Build](https://github.com/VerticalResearchGroup/miaow/wiki/Build)
 * [Regression Tests](https://github.com/VerticalResearchGroup/miaow/wiki/Regression-Tests)
 * [Frequently Asked Questions](https://github.com/VerticalResearchGroup/miaow/wiki/FAQ)
