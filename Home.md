@@ -12,7 +12,7 @@ MIAOW can be used under a variety of situations, some straightforward and others
 
 ## Basic
 * Architecture
-* Build
+* [Build](https://github.com/VerticalResearchGroup/miaow/wiki/Build)
 * Unit Tests
 
 ## Research
