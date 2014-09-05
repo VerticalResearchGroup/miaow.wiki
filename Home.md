@@ -21,7 +21,7 @@ MIAOW can be used under a variety of situations, some straightforward and others
 * Case Studies
 
 ## Hardware
-* [Virtex7 FPGA](https://github.com/VerticalResearchGroup/miaow/wiki/Neko)
+* [Neko](https://github.com/VerticalResearchGroup/miaow/wiki/Neko)
 
 ## Reference
 * [Frequently Asked Questions](https://github.com/VerticalResearchGroup/miaow/wiki/FAQ)
