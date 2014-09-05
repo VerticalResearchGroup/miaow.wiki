@@ -10,7 +10,7 @@ NO. It has NOT. It is currently under review.
 
 ### What evidence do you have that MIAOW has any resemblance to “actual” GPUs?
 
-We have NO CONCRETE evidence. Actual GPU designs are proprietary and the only information we have is what information has been made publicly available. By looking at our design documentation, the RTL, and the description of tradeoffs you will come to realize MIAOW is one reasonable way to build a GPU. Especially if you look at section 2.5 of the technical documentation and Table 5, you will see an analysis that shows MIAOW is a reasonable implementation.
+We have NO CONCRETE evidence. Actual GPU designs are proprietary and the only information we have is what information has been made publicly available. By looking at our design documentation, the RTL, and the description of tradeoffs you will come to realize MIAOW is one reasonable way to build a GPU. Especially if you look at the architecture page, you will see an analysis that shows MIAOW is a reasonable implementation.
 
 ### Do you have any affiliation with GPU manufacturers?
 
@@ -25,10 +25,10 @@ We cannot share any concrete information. We have obtained anecdotal and informa
 
 Do not use MIAOW if any of the following conditions are true in your case.
 
-1. Do not know Verilog
-2. Do not know logic design
-3. Do not know what a GPU is
-4. After reading Section 2.5 and Table 5 in the accompanying technical report you are still unable to understand for yourself: “the description of the implementation choices, and the relative strengths and weaknesses of MIAOW relative to real GPU implementations. “
+1. Do not know Verilog.
+2. Do not know logic design.
+3. Do not know what a GPU is.
+4. After reading the architecture page and you are still unable to understand for yourself: “the description of the implementation choices, and the relative strengths and weaknesses of MIAOW relative to real GPU implementations. “
 
 ### What MIAOW is NOT meant for.
 
