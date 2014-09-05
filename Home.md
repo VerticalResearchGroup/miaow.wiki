@@ -16,15 +16,13 @@ MIAOW can be used under a variety of situations, some straightforward and others
 * Architecture
 * [Build](https://github.com/VerticalResearchGroup/miaow/wiki/Build)
 * [Regression Tests](https://github.com/VerticalResearchGroup/miaow/wiki/Regression-Tests)
+* [Frequently Asked Questions](https://github.com/VerticalResearchGroup/miaow/wiki/FAQ)
 
 ## Research
 * Case Studies
 
 ## Hardware
 * [Neko](https://github.com/VerticalResearchGroup/miaow/wiki/Neko)
-
-## Reference
-* [Frequently Asked Questions](https://github.com/VerticalResearchGroup/miaow/wiki/FAQ)
 
 # Credits
 * Raghuraman Balasubramanian
