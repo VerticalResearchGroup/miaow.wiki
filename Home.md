@@ -3,7 +3,7 @@
 # Background
 MIAOW (pronounced me-ow) is an open source GPU created by the [Vertical Research Group](http://research.cs.wisc.edu/vertical/wiki/) at the University of Wisconsin-Madison led by Professor Karu Sankaralingam. Based off of the publicly released Southern Islands ISA by AMD, MIAOW implements a compute unit suitable for performing architecture analysis and experimentation with GPGPU workloads. In addition to the Verilog HDL composing the compute unit, MIAOW also includes a suite of unit tests and benchmarks for regression testing.
 
-It must be emphasized that MIAOW represents a GPU's compute unit. It does not possess the auxiliary logic required to produce actual graphical output nor does it have logic to connect it to a specific memory interface. These extensions can be developed and we would welcome outside contributors for such efforts, but as MIAOW was created as a research tool their absence was considered acceptable.
+It must be emphasized that MIAOW represents a GPU's compute unit. It does not possess the auxiliary logic required to produce actual graphical output nor does it have logic to connect it to a specific memory interface. These extensions can be developed and we would welcome outside contributors for such efforts, but as MIAOW was created as a research tool their presence was not an absolute necessity in running benchmarks and experiments.
 
 MIAOW is licensed under the 3-clause BSD license.
 
