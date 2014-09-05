@@ -1,4 +1,4 @@
-**TODO: ADD COMMAND REGISTER TABLE AND ADDITIONAL BOOTSTRAPPING DOCUMENTATION**
+**TODO: ADD BOOTSTRAPPING DOCUMENTATION**
 ## Background
 As part of demonstrating the basic soundness and correctness of MIAOW's design, it was implemented onto a Virtex7 FPGA using the VC707 evaluation board. This variation is dubbed Neko and the following is a guide to bootstrapping and using it.
 
@@ -36,4 +36,37 @@ waveCount | 0x00000010 | TODO: DOCUMENT
 pcStart | 0x00000014 | Starting value of program counter
 execute | 0x00000018 | Begin kernel execution
 resultsReady | 0x0000001C | Status indicating kernel completion
+
 ### Program Interface
+To load a program, first set the address and then write the instruction. Writing a value to the instruction value register will automatically see it written to the address previously specified.
+
+Register | Address Offset | Purpose
+----|------|----
+Instruction Value | 0x00000000 | Instruction to load
+Address Value | 0x00000004 | Address to load instruction to
+
+### GPR Interface
+For testing purposes, the GPR interface provides the ability to fill in both the scalar and vector register files. For the scalar register file you have the ability to preload four 32bit words at a time to write out to a specific address. Via the same set of control registers you can also read out four 32bit words. Note that the addresses used must be aligned. Below is not just the control register offsets but also the commands one can perform on the register files.
+
+Register | Address Offset | Purpose
+----|------|----
+command | 0x00000000 | Command to execute
+quadBaseAddr | 0x00000004 | Starting address to issue quad command
+dataReg0 | 0x00000008 | First data register
+dataReg1 | 0x0000000C | Second data register
+dataReg2 | 0x00000010 | Third data register
+dataReg3 | 0x00000014 | Fourth data register
+
+### SGPR Commands
+
+Command | Value | Purpose
+----|------|----
+Quad Write | 0x00000001 | Write four words to register file
+Dual Write | 0x00000002 | Write two words to register file
+
+### PC Interface
+MIAOW has a series of hooks built into the compute unit for generating kernel execution traces. These hooks are exposed as performance counters in the Neko implementation. The performance counters have limited storage and for that reason the granularity at which they capture values can be controlled. The performance counters also only run when a kernel is being executed.
+
+**TODO: DOUBLECHECK PC COUNTER ADDRESSES**
+
+## Bootstrapping
