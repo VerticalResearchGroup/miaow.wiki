@@ -13,7 +13,7 @@ MIAOW can be used under a variety of situations, some straightforward and others
 ## Basic
 * Architecture
 * [Build](https://github.com/VerticalResearchGroup/miaow/wiki/Build)
-* Unit Tests
+* [Regression Tests](https://github.com/VerticalResearchGroup/miaow/wiki/Regression-Tests)
 
 ## Research
 * Case Studies
