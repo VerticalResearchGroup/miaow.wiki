@@ -1,5 +1,5 @@
 **TODO: ADD COMMAND REGISTER TABLE AND ADDITIONAL BOOTSTRAPPING DOCUMENTATION**
-### Background
+## Background
 As part of demonstrating the basic soundness and correctness of MIAOW's design, it was implemented onto a Virtex7 FPGA using the VC707 evaluation board. This variation is dubbed Neko and the following is a guide to bootstrapping and using it.
 
 Due to MIAOW's sheer size, there are several limitations imposed upon Neko. The biggest is that instead of the four SIMD and SIMF units available in a standard compute unit, Neko is restricted to one of each. Even in this configuration, Neko accounts for well over 60% of the available logic and attempts to include one more SIMD/F unit resulted in the FPGA router giving up due to the density of the design.
@@ -9,5 +9,31 @@ The other major limitation is that currently Neko does not possess a functioning
 Before attempting to synthesize Neko, one should have a passing familiarity with the Xilinx toolchain, otherwise one is likely to suffer some significant frustrations.
 
 The version of the Xilinx toolchain used is the ISE 14.7 family. The Vivado series had yet to mature when the project began so the design was made to rely on the known tools. A port to Vivado is feasible, though it will require some rework of the AXI interface used by the compute unit.
-### Architecture
+## Architecture
 Neko is composed of a Microblaze acting as the scheduling unit and memory controller and a MIAOW compute unit connected via the AXI slave burst interface. Control of the compute unit is via a series of command registers that are documented below.
+## Command Registers
+The registers as exposed by the AXI slave burst interface are memory mapped based on how the FPGA is configured by the user. The following represent offsets from the start of whatever address range was reserved for the compute unit.
+### Address Space Regions
+The address space is broken up into distinct blocks to make it fairly intuitive what a register is for.
+
+Region | Base Address | Purpose
+----|------|----
+Control Interface | 0x00000000 | Control registers
+Program Interface | 0x00001000 | Program loading interface
+GPR Interface | 0x00002000 | Register file reading and writing interface
+PC Interface | 0x00003000 | Performance counter interface
+Misc Interface | 0x00004000 | Placeholder, used for testing as needed
+### Control Interface
+The control interface is used to fill in the configuration values needed by the compute unit to actually execute a program. It is also how one starts execution of a kernel and determines when execution has been completed. The offsets are based on the region offsets specified above.
+
+Register | Address Offset | Purpose
+----|------|----
+waveID | 0x00000000 | Wave ID
+baseVGPR | 0x00000004 | Starting address inside vector register file
+baseSGPR | 0x00000008 | Starting address inside scalar register file
+baseLDS | 0x0000000C | Starting address for memory operations
+waveCount | 0x00000010 | TODO: DOCUMENT
+pcStart | 0x00000014 | Starting value of program counter
+execute | 0x00000018 | Begin kernel execution
+resultsReady | 0x0000001C | Status indicating kernel completion
+### Program Interface
