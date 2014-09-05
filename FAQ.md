@@ -2,7 +2,7 @@
 
 ### Why are you releasing this?
 
-For others to use in whatever way they please and contribute back to the github and improve the tool. One immediate use of MIAOW is in academic research which critically lacks any low-level GPU implementation. Our long term vision is to move forward the movement of Open source hardware by contributing an open source GPU implementation to it.
+For others to use in whatever way they please and contribute back to the project and improve the tool. One immediate use of MIAOW is in academic research which critically lacks any low-level GPU implementation. Our long term vision is to move forward the movement of Open Source Hardware by contributing an open source GPU implementation to it.
 
 ### Has this technical documentation been scientifically peer-reviewed?
 
