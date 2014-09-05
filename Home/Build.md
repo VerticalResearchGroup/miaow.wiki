@@ -6,4 +6,4 @@ The following commands show how one can build MIAOW and its associated testbench
 * make clean
 * make compile
 
-To perform hardware analysis such as area and power, a separate set of scripts are needed. **TO BE UPDATED**
+To perform hardware analysis such as area and power, a separate set of scripts is needed. **TO BE UPDATED**
