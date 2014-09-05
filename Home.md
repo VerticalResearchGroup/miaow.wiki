@@ -22,6 +22,7 @@ MIAOW can be used under a variety of situations, some straightforward and others
 * Virtex7 FPGA
 
 ## Reference
+* [Frequently Asked Questions](https://github.com/VerticalResearchGroup/miaow/wiki/FAQ)
 
 # Credits
 * Raghuraman Balasubramanian
