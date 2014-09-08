@@ -70,3 +70,10 @@ MIAOW has a series of hooks built into the compute unit for generating kernel ex
 **TODO: DOUBLECHECK PC COUNTER ADDRESSES**
 
 ## Bootstrapping
+
+## Xilinx Datasheets Used
+* PG162 AXI Master Burst
+* UG470 7 Series Config
+* UG472 7 Series Clocking
+* UG743 7 Series Memory Resources
+* UG761 AXI Reference Guide
