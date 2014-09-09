@@ -23,13 +23,19 @@ Several dispatchers have been developed for testing MIAOW. The original one was 
 A hardware dispatcher was also implemented for MIAOW. It keeps track of allocated resources as well as workgroups that the CPU has requested it run. When a CU with sufficient resources becomes available, it will then divide the workgroup into wavefronts and hand each wavefront to the CU.
 
 # Micro-architecture Design Decisions
-One question asked by many people is whether MIAOW is a realistic implementation of a GPU. Anecdotal statements by industry engineers that we have spoken with indicate that they do not see anything severely out of place. Some of the most contentious feedback from non-industry sources has fixated on the instruction fetch width and issue rate, primarily because MIAOW's fetch bandwidth is narrower than that specified by GCN.
+One question asked by many people is whether MIAOW is a realistic implementation of a GPU. Anecdotal statements by industry engineers that we have spoken with indicate that they do not see anything severely out of place and that any differences they do notice they consider to be due to differing priorities and goals, not problems with the design itself. Some of the most contentious feedback from non-industry sources has fixated on the instruction fetch width and issue rate, primarily because MIAOW's fetch bandwidth is narrower than that specified by GCN.
 
 ## Fetch Bandwidth
 MIAOW's fetch unit currently fetches a single instruction at a time whereas the GCN documentation specifies a 16 or 32 instruction fetch. This we speculate to be due to a cache line alignment. The bandwidth of the fetch unit is highly dependent on the memory used to store instructions and is therefore highly subject to change. For this reason we focused on making the fetch unit easily modifiable instead of trying to settle on a hard bandwidth size.
 
 ## Issue Rate
+The issue rate of one instruction per cycle was designed to match that of the fetch bandwidth. Increasing it would require additional read ports for the register files for obvious reasons, as stalling on register file reads effectively negates any advantage that might be gained from issuing multiple instructions in a single cycle. The GCN documentation referenced by the team indicates an issue width of five instructions, implying a one scalar and four vector instructions combination.
 
+## Number of Functional Units
+By default MIAOW incorporates four integer and four floating point vector ALUs respectively, with each vector ALU supporting 16 operations simultaneously. This number was chosen based off of analysis of various GPGPU benchmarks but is parameterizable.
+
+## Register File
+The register file implementation is complicated in that it is heavily dependent on the technology process selected. Synopsys for example provides an SRAM based register file that is single port and provides low levels of contention. The Synopsys register file is however proprietary and cannot be distributed, so the team created a five port register implementation using flip-flops for general VCS based simulation. A third implementation was created using block RAMs for use with Xilinx's FPGAs, which necessitated another set of design compromises. As such, the team made sure that it is relatively easy to swap out register file implementations so that the most appropriate tools are used for whatever situation MIAOW is used in.
 
 # Current Limitations and Future Improvements
 MIAOW currently has two major limitations in its implementation, both of which would need to be resolved to put MIAOW into production as an actual graphics card. The first one also has an impact on its usage for GPGPU purposes. Specifically, MIAOW's memory interface is still in a state of flux. During work to bring up MIAOW on an FPGA it was noted that the existing memory interface was too wide and deep and that attempting to abstract over it would have resulted in significant overhead. The decision was made to rework the compute unit's pipeline, namely in the issue unit, to allow for a more practical memory interface. This work has not yet been completed.
