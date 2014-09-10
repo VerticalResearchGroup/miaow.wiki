@@ -13,10 +13,14 @@ MIAOW is licensed under the 3-clause BSD license.
 MIAOW can be used under a variety of situations, some straightforward and others not so. Documentation is split across both this wiki as well as third party links where relevant.
 
 ## Basic
-* [Architecture](https://github.com/VerticalResearchGroup/miaow/wiki/Architecture-Overview)
+* [Architecture Overview](https://github.com/VerticalResearchGroup/miaow/wiki/Architecture-Overview)
 * [Build](https://github.com/VerticalResearchGroup/miaow/wiki/Build)
 * [Regression Tests](https://github.com/VerticalResearchGroup/miaow/wiki/Regression-Tests)
 * [Frequently Asked Questions](https://github.com/VerticalResearchGroup/miaow/wiki/FAQ)
+
+## Design Documents
+* MIAOW Architecture Whitepaper
+* AMD Southern Islands ISA
 
 ## Research
 * Case Studies
