@@ -16,7 +16,7 @@ A complete MIAOW instantiation is intended to be composed of all the components 
 
 [[files/miaow-diagram.png]]
 
-From a high level perspective MIAOW is a fairly faithful implementation of the GCN architecture's compute unit, as shown in the below two diagrams. Note that the primary differences are in memory organization, which is highly specific to technology process used for manufacturing anyway, and graphics related functionality that were not part of the original design objectives for MIAOW.
+From a high level perspective MIAOW has a fairly faithful implementation of the GCN architecture's compute unit, as shown in the below two diagrams. Note that the primary differences are in memory organization, which is highly specific to technology process used for manufacturing anyway, and graphics related functionality that were not part of the original design objectives for MIAOW.
 
 An overview of MIAOW's compute unit modules.
 
