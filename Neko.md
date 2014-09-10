@@ -72,7 +72,31 @@ MIAOW has a series of hooks built into the compute unit for generating kernel ex
 ## Bootstrapping
 The following is a guide to creating a Xilinx EDK project suitable for embedding MIAOW's compute unit into. Note that a few steps require manually editing files or copying content from the template files provided in the scripts/xilinx folder. Screenshots have been attached to help walk through the process.
 
-1. Create a new EDK project. Note for our purposes we are assuming this project is being built for the VC707 evaluation board. This is the only Xilinx board we support, primarily because none of the other ones have anywhere near enough logic to fit even the truncated compute unit that Neko represents.
+* Create a new EDK project. Note for our purposes we are assuming this project is being built for the VC707 evaluation board. This is the only Xilinx board we support, primarily because none of the other ones have anywhere near enough logic to fit even the truncated compute unit that Neko represents. Make sure that you choose to create an AXI system as PLB is effectively deprecated.
+
+[[files/EDKStep1.png]]
+[[files/EDKStep2.png]]
+
+* Note that we run the system at 50MHz. This is both because attempts to synthesize MIAOW at 100 MHz results in timing violations and also because it makes life easier double clocking the block RAMs used for the register files.
+
+[[files/EDKStep3.png]]
+
+* Once the EDK project is done you need to create an IP core. We recommend naming the IP core miaow just to save you the hassle of having to change a directory name in one of the helper templates in the scripts/xilinx folder.
+
+[[files/IPCoreStep1.png]]
+[[files/IPCoreStep2.png]]
+
+* The IP core currently uses the AXI burst interface for communicating with the Microblaze. Presently we keep the interface in slave mode.
+
+[[files/IPCoreStep3.png]]
+
+* We specify five address ranges primarily for convenience purposes. As noted above, four are actively used and the last one was often used for diagnosis purposes during development.
+
+[[files/IPCoreStep4.png]]
+
+* Note that we request that the peripheral creator generate the user_logic stub in Verilog instead of VHDL. The user_logic.v file in scripts/xilinx will replace the one generated here. Using Verilog in general has a couple of consequences that we will touch upon later, or that you may have run into already if you have any experience with Xilinx's toolchain. We also want an ISE project generated for convenience purposes.
+
+[[files/IPCoreStep5.png]]
 
 ## Xilinx Datasheets Used
 * PG162 AXI Master Burst
