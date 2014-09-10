@@ -14,6 +14,18 @@ Some terminology that is used throughout the documentation that we feel is only 
 # MIAOW
 A complete MIAOW instantiation is intended to be composed of all the components needed to make up a fully functional GPU. These include not only the CUs and the dispatchers that control them but also the memory controller that mediates between the CUs and device memory. There also exists dedicated L1 caches for scalar data and instructions and a unified L2 cache.
 
+[[files/miaow-diagram.png]]
+
+From a high level perspective MIAOW is a fairly faithful implementation of the GCN architecture's compute unit, as shown in the below two diagrams. Note that the primary differences are in memory organization, which is highly specific to technology process used for manufacturing anyway, and graphics related functionality that were not part of the original design objectives for MIAOW.
+
+An overview of MIAOW's compute unit modules.
+
+[[files/miaow-architecture.png]]
+
+An overview of Kaveri's compute unit module, adapted from AMD's presentation at Hot Chips 26.
+
+[[files/kaveri-architecture.png]]
+
 ## Compute Unit
 The CU is composed of the modules needed to perform both scalar and vector arithmetic operations. A fetch unit acts as the interface between the CU and the dispatcher, receiving the information needed to execute a wavefront when one is scheduled to the CU. A wavepool acts as a queue for all instructions that have been fetched. It is capable of keeping track of and supporting up to 40 different wavefronts at a time. The decode unit handles instruction decoding and also collating 64bit instructions. It also determines which ALU will carry out the instruction and perform address translation for the registers. The issue unit tracks all in-flight instructions and the resources they are using, resolving dependencies between them. It ensure that all the resources an instruction needs are available before allowing it to execute.
 
