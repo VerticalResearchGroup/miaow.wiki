@@ -19,7 +19,7 @@ MIAOW can be used under a variety of situations, some straightforward and others
 * [Frequently Asked Questions](https://github.com/VerticalResearchGroup/miaow/wiki/FAQ)
 
 ## Design Documents
-* [MIAOW Architecture Whitepaper](https://raw.githubusercontent.com/wiki/VerticalResearchGroup/miaow/files/MIAOW_Architecture_Whitepaper.pdf)
+* [MIAOW Architecture Whitepaper](https://raw.githubusercontent.com/wiki/VerticalResearchGroup/miaow/files/MIAOW_Architecture_Whitepaper.pdf) (PDF)
 * AMD Southern Islands ISA
 
 ## Research
