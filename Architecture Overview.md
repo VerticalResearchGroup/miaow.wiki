@@ -6,6 +6,10 @@ Some terminology that is used throughout the documentation that we feel is only 
 * Compute Unit (CU): The module that actually performs the computation.
 * Dispatcher: The module that schedules workloads on CUs. The Vertical Research Group has produced several variants from pure software to pure hardware over the course of development. The dispatcher is intended to receive workloads from the main processor, much as commercial GPUs receive kernels and shaders in PCs.
 * Wavefront: Known as a 'warp' in NVidia documentation. It is basically the collection of threads (64) that have been scheduled to run on a compute unit. This is the unit of execution that the dispatcher schedules on CUs.
+* Workitem: Known as a 'thread' in NVidia documentation.
+* Workgroup: Known as a 'thread-block' in NVidia documentation. A collection of workitems that can run together, possibly across different wavefronts but all mapped to a single CU.
+* Local Data Store: Known as 'shared memory' in NVidia documentation. Used for communication and coordination between workitems in a workgroup.
+* Global Data Store: Known as 'global memory' in NVidia documentation. Used for sharing data between multiple workgroups.
 
 # MIAOW
 A complete MIAOW instantiation is intended to be composed of all the components needed to make up a fully functional GPU. These include not only the CUs and the dispatchers that control them but also the memory controller that mediates between the CUs and device memory. There also exists dedicated L1 caches for scalar data and instructions and a unified L2 cache.
