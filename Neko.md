@@ -8,7 +8,9 @@ The other major limitation is that currently Neko does not possess a functioning
 
 Before attempting to synthesize Neko, one should have a passing familiarity with the Xilinx toolchain, otherwise one is likely to suffer some significant frustrations.
 
-The version of the Xilinx toolchain used is the ISE 14.7 family. The Vivado series had yet to mature sufficiently when the project began so the decision was made to rely on the known tools. A port to Vivado is feasible, though it will require some rework of the AXI interface used by the compute unit.
+The version of the Xilinx toolchain used is the ISE 14.7 family. The Vivado series had yet to mature sufficiently when the project began so the decision was made to rely on the known tools. A port to Vivado is feasible, though it will require some rework of the AXI interface used by the compute unit. Note that despite everything else with MIAOW having been done on Linux, due to the Xilinx toolchain's brittleness FPGA bringup was done on Windows 7. Windows 7 was specifically used because of additional breakages in the ISE toolchain in Windows 8 and later, breakages that are unlikely to be fixed now that Xilinx has shifted its focus to the Vivado toolchain.
+
+One final caveat is the reminder that the FPGA project is effectively an export of the repository source. If you make changes or fixes, make sure that they are also applied to the original repository source, otherwise they will get lost the next time you do a new export.
 ## Architecture
 Neko is composed of a Microblaze acting as the scheduling unit and memory controller and a MIAOW compute unit connected via the AXI slave burst interface. Control of the compute unit is via a series of command registers that are documented below.
 ## Command Registers
@@ -104,6 +106,23 @@ The following is a guide to creating a Xilinx EDK project suitable for embedding
 * Note that we request that the peripheral creator generate the user_logic stub in Verilog instead of VHDL. This file will be getting replaced anyway however. Using Verilog in general has a couple of consequences that we will touch upon later, or that you may have run into already if you have any experience with Xilinx's toolchain. We also want an ISE project generated for convenience purposes.
 
 [[files/IPCoreStep5.png]]
+
+## ISE
+### Configuration
+In the generated ISE project, you will need to add all of the MIAOW source files that were dumped in fpga_core into the project's verilog directory. In addition to this, you must make a couple of manual modifications to various project files, principally the pao file and the mpd file in the project's data directory.
+
+The pao file basically provides a list of all the source files that EDK needs to find in order to synthesize the IP core. For Verilog projects ISE does not automatically add them so you need to do it by hand, or, just copy and paste in the pao file in the pao file in the scripts/xilinx directory of the repository, assuming you followed our advice about using the same naming convention when creating the IP core.
+
+The mpd file needs modification because the compute unit actually takes in two separate clock signals, the first being the system clock running at 50MHz and the second being the double clock running at 100MHz. Again you could probably copy in the mpd file from the scripts/xilinx directory, but the only line that really matters is the following.
+
+    PORT CLK_DOUBLE = "", DIR = I, SIGIS = CLK
+
+Add that to the bottom before the END line and things should be good to go. Just remember to hook up that pin to the 100MHz clock in EDK.
+
+### Block RAM
+Neko uses the block RAMs for the register files and you will need to instantiate them in the ISE project. You do this by going to Project and adding a new source, selecting the IP type and choosing the block RAM option. We recommend that the IP be named just 'block_ram' for convenience purposes, as that is what we used when actually instantiating them in the source code, a minimum height of 256, true 32bit addressing, and true dual port.
+
+Another gotcha, again due to the uneven support for Verilog that the toolchain suffers from, is that after synthesis in EDK you need to manually copy in the block_ram.ngc file into the implementation folder before you can generate a bitstream.
 
 ## Xilinx Datasheets Used
 * PG162 AXI Master Burst
