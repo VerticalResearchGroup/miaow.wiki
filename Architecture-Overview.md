@@ -12,11 +12,11 @@ Some terminology that is used throughout the documentation that we feel is only 
 * Global Data Store: Known as 'global memory' in NVidia documentation. Used for sharing data between multiple workgroups.
 
 # MIAOW
-A complete MIAOW instantiation is intended to be composed of all the components needed to make up a fully functional GPU. These include not only the CUs and the dispatchers that control them but also the memory controller that mediates between the CUs and device memory. There also exists dedicated L1 caches for scalar data and instructions and a unified L2 cache.
+A complete MIAOW instantiation is intended to be composed of all the components needed to create a highly parallel compute accelerator. These include not only the CUs and the dispatchers that control them but also the memory controller that mediates between the CUs and device memory. There also exists dedicated L1 caches for scalar data and instructions and a unified L2 cache.
 
 [[files/miaow-diagram.png]]
 
-From a high level perspective MIAOW has a fairly faithful implementation of the GCN architecture's compute unit, as shown in the below two diagrams. Note that the primary differences are in memory organization, which is highly specific to technology process used for manufacturing anyway, and graphics related functionality that were not part of the original design objectives for MIAOW.
+From a high level perspective MIAOW has a fairly faithful implementation of the GCN architecture's compute unit, as shown in the below two diagrams. Note that the primary differences are in memory organization, which is highly specific to technology process used for manufacturing anyway, and graphics related functionality that were not part of the original design objectives for MIAOW but which could be added.
 
 An overview of MIAOW's compute unit modules.
 
