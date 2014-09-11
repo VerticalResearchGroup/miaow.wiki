@@ -69,7 +69,14 @@ MIAOW has a series of hooks built into the compute unit for generating kernel ex
 
 **TODO: DOUBLECHECK PC COUNTER ADDRESSES**
 
-## Bootstrapping
+## Sources
+Because of the way Xilinx's toolchain works a distinct build process was added to the project's Makefile to create a copy of the Verilog files ready to use with them. Some of the differences include injecting additional includes and defines into the top of the copies made.  The command itself is more or less self-explanatory.
+
+    make fpga
+
+This will create a directory called fpga_core whose contents will ultimately go into the verilog folder of the ISE project.
+
+## EDK
 The following is a guide to creating a Xilinx EDK project suitable for embedding MIAOW's compute unit into. Note that a few steps require manually editing files or copying content from the template files provided in the scripts/xilinx folder. Screenshots have been attached to help walk through the process.
 
 * Create a new EDK project. Note for our purposes we are assuming this project is being built for the VC707 evaluation board. This is the only Xilinx board we support, primarily because none of the other ones have anywhere near enough logic to fit even the truncated compute unit that Neko represents. Make sure that you choose to create an AXI system as PLB is effectively deprecated.
@@ -94,7 +101,7 @@ The following is a guide to creating a Xilinx EDK project suitable for embedding
 
 [[files/IPCoreStep4.png]]
 
-* Note that we request that the peripheral creator generate the user_logic stub in Verilog instead of VHDL. The user_logic.v file in scripts/xilinx will replace the one generated here. Using Verilog in general has a couple of consequences that we will touch upon later, or that you may have run into already if you have any experience with Xilinx's toolchain. We also want an ISE project generated for convenience purposes.
+* Note that we request that the peripheral creator generate the user_logic stub in Verilog instead of VHDL. This file will be getting replaced anyway however. Using Verilog in general has a couple of consequences that we will touch upon later, or that you may have run into already if you have any experience with Xilinx's toolchain. We also want an ISE project generated for convenience purposes.
 
 [[files/IPCoreStep5.png]]
 
