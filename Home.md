@@ -23,7 +23,7 @@ MIAOW can be used under a variety of situations, some straightforward and others
 * AMD Southern Islands ISA
 
 ## Research
-* Case Studies
+* [Case Studies](https://github.com/VerticalResearchGroup/miaow/wiki/Case-Studies)
 
 ## Hardware
 * [Neko](https://github.com/VerticalResearchGroup/miaow/wiki/Neko)
