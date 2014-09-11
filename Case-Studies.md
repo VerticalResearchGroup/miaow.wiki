@@ -1,0 +1,1 @@
+A variety of case studies was conducted by the Vertical Research Group. This page lists them and provides the steps needed to reproduce and run them. For quantitative results and analysis, please refer to the MIAOW architecture whitepaper.
