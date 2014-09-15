@@ -66,10 +66,9 @@ The contents of the `$TOP_DIR/src/verilog/tb/results/<OUT_DIR>` is explained bel
 * To do a diff and find out, where the test is failing, do:  
   `diff <test_name>_trace_X_X_X.gold <test_name>_trace_X_X_X.verilog`
 
-
-**Opening waveforms using vcs DVE for debug: **
-
-  results/<batch_dir>/<test_name>
-make browse
+**Opening waveforms using vcs DVE for debug:**
+1. Make sure the `vcs dve` is in your $PATH.  
+2. `cd $TOP_DIR/src/verilog/tb/results/<OUT_DIR>/<test_name>`  
+3. make browse  
 
 To perform hardware analysis such as area and power, a separate set of scripts is needed. **TO BE UPDATED**
