@@ -72,13 +72,4 @@ The contents of the `$TOP_DIR/src/verilog/tb/results/<OUT_DIR>` is explained bel
   results/<batch_dir>/<test_name>
 make browse
 
-
-
-
-
-
-
-
-
-
 To perform hardware analysis such as area and power, a separate set of scripts is needed. **TO BE UPDATED**
