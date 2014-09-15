@@ -61,3 +61,8 @@ Neko is able to run unit tests not related to memory operations. As work on Neko
 ### Is MIAOW a complete GPU?
 
 NO. MIAOW attempts to do just the programmable part of what modern GPUs do - in a sense it is purely a GPGPU.
+
+### What are the license terms for this?
+
+MIAOW RTL and benchmarks are released under a relatively permissive license 3-clause BSD license. See our LICENSE file for details. The multi2sim verification/reference simulator with our patches is released under a GPL license.
+
