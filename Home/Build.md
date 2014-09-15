@@ -4,7 +4,7 @@ Dependencies invloved: Synopsys VCS Simulator
 
 ####Following are the detailed steps one need to follow to build the MIAOW and its associated testbench:
 
-1. Once the MIAOW repo is cloned to your local machine, lets assume $TOP_DIR is the MIAOW folder.  
+1. Once the MIAOW repo is cloned to your local machine, `$TOP_DIR` is the top directory of the MIAOW folder.  
 2. Go to the testbench folder of the repo  
     `cd $TOP_DIR/src/verilog/tb`  
 3. source the environment script that comes with a VCS install.  
@@ -13,7 +13,31 @@ Dependencies invloved: Synopsys VCS Simulator
 5. `make build` - Creates verilog files from .vp files in `$TOP_DIR/src/verilog/rtl/[module]`. Creates build directory with verilog files under each `[module]`.  
 6. `make compile` - Compiles all the verilog files and creates an vcs executable ***./simv*** in tb dir. If there is no file generated named simv, then there is an error in the compilation process and check for RTL erros in the log.
 
-#### Running VCS simulations (unit tests):
+#### Running VCS simulations (unit tests and benchmarks):
+The unit tests are focused on verifying the functional correctness of the implemented Southern Islands Instructions. Benchmarks include standard OpenCL AMD APP kernels and some rodinia suite workloads(Supports only 5 as of now). The golden traces for these unit tests and benchmarks are generated in prior using a functional emulator from Mult2sim (www.multi2sim.org). Detailed explanation on generation of instruction traces, configuration files instruction and memory dumps for unit tests and benchmarks will be released in future documentation. As of now, the golden traces for unit tests and benchmarks are already included in the MIAOW release.  
+
+* *The steps here assume that the instruction traces and configuration files are already generated and are available at:*  
+`$TOP_DIR/src/sw/{benchmarks,miaow_unit_tests}`.   
+* *It is also assumed that you have already compiled the verilog files and has an vcs executable i.e. simv exists.*
+
+Following steps will walk you through to run unit tests in MIAOW:
+
+1. `cd $TOP_DIR/src/verilog/tb` 
+2. `run.pl` is the script to specify the test from a test group or benchmarks and produce the results in a OUT_DIR.  
+    `run.pl -r <TEST_GROUP> -t <TEST_NAME> -o <OUT_DIR>`
+    where:
+    **TEST_GROUP** - is the group of the test
+               * 0 - benchmarks
+               * 1 - miaow_unit_tests
+               * 2 - rodinia
+
+    TEST_NAME: regular expression that matches the test name. If you want only one test, just type the name of the test
+OUT_DIR: name of the dir where the results will be written. After the test finishes, this dir will be on the /src/verilog/tb/results/ folder.
+
+
+
+
+
 
 
 
