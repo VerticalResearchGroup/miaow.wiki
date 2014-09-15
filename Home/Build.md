@@ -52,10 +52,10 @@ The contents of the `$TOP_DIR/src/verilog/tb/results/<OUT_DIR>` is explained bel
 * Trace comparison summary and to check whether the test/s FAILED or PASSED can be found at:   
   `results/<OUT_DIR>/summary.txt` 
 * Test run log can be found at: `results/<OUT_DIR>/<test_name>/run.log`  
-* Generated trace with list of instructions can be found at: 
-  `results/<OUT_DIR>/<test_name>/tracemon.out`    
-* Reference (Golden) trace with list of instructions can be found at:
-  `results/<OUT_DIR>/<test_name>/<test_name>_trace`  
+* Generated trace with list of instructions can be found at:  
+ `results/<OUT_DIR>/<test_name>/tracemon.out`    
+* Reference (Golden) trace with list of instructions can be found at:  
+ `results/<OUT_DIR>/<test_name>/<test_name>_trace`  
 * If there are multiple kernels in a test, then traces will be generated in each kernel folder i.e,   
  `results/<OUT_DIR>/<test_name>/kernel_X/tracemon_X_X_X.out`  
   where, kernel_X refers to kernel_number and tracemon_X_X_X refers to {kernel_number, workgroup_number and wavefront_number respectively.}
@@ -67,8 +67,9 @@ The contents of the `$TOP_DIR/src/verilog/tb/results/<OUT_DIR>` is explained bel
   `diff <test_name>_trace_X_X_X.gold <test_name>_trace_X_X_X.verilog`
 
 
-Opening waveforms using vcs DVE for debug: 
-Dir:  results/<batch_dir>/<test_name>
+**Opening waveforms using vcs DVE for debug: **
+
+  results/<batch_dir>/<test_name>
 make browse
 
 
