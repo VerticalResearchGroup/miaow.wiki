@@ -9,13 +9,17 @@ It must be emphasized that MIAOW represents a GPU's compute unit. It does not po
 
 MIAOW is licensed under the 3-clause BSD license.
 
-# What is in this release
+# Release Content
+MIAOW is being released in phases as we complete the necessary preparation and packaging. Be sure to check this section to see what has been made available and what we hope to make available in the near future.
 
+## Available
 * RTL implementation of MIAOW GPU
 * Testbench for verification
-* Synthesis scripts
-* Multi2sim simulator source code (with our modifications)
-* Benchmarks (opencl source code) that are known to run on MIAOW (based on ??)
+* Benchmarks (instruction and data traces) that are known to run on MIAOW (derived from AMD APP SDK)
+
+## Future
+* Synthesis scripts for area and power analysis
+* Patch for multi2sim simulator to generate instruction traces
 
 # Documentation
 MIAOW can be used under a variety of situations, some straightforward and others not so. Documentation is split across both this wiki as well as third party links where relevant.
