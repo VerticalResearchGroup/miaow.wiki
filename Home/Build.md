@@ -49,30 +49,24 @@ Runs binary search and dumps the results in `$TOP_DIR/src/verilog/tb/results/bs_
 *Use `run.pl -h` for details about other options, including -w for dumping waveforms.*
 
 The contents of the `$TOP_DIR/src/verilog/tb/results/<OUT_DIR>` is explained below:  
-* Trace comparison summary and to check whether the test/s FAILED or PASSED can be found at:   
-  `results/<OUT_DIR>/summary.txt` 
+* Trace comparison summary and to check whether the test/s FAILED or PASSED can be found at: `results/<OUT_DIR>/summary.txt` 
 * Test run log can be found at: `results/<OUT_DIR>/<test_name>/run.log`  
-* Generated trace with list of instructions can be found at:  
- `results/<OUT_DIR>/<test_name>/tracemon.out`    
-* Reference (Golden) trace with list of instructions can be found at:  
- `results/<OUT_DIR>/<test_name>/<test_name>_trace`  
-* If there are multiple kernels in a test, then traces will be generated in each kernel folder i.e,   
- `results/<OUT_DIR>/<test_name>/kernel_X/tracemon_X_X_X.out`  
-  where, kernel_X refers to kernel_number and tracemon_X_X_X refers to {kernel_number, workgroup_number and wavefront_number respectively.}
-* Generated trace with only opcodes can be found at:  
- `results/<OUT_DIR>/<test_name>/<test_name>/kernel_X/<test_name>_trace_X_X_X.verilog`  
-* Reference (Golden) trace with only opcodes can be found at:  
- `results/<OUT_DIR>/<test_name>/<test_name>/kernel_X/<test_name>_trace_X_X_X.gold` 
+* Generated trace with list of instructions can be found at:  `results/<OUT_DIR>/<test_name>/tracemon.out`    
+* Reference (Golden) trace with list of instructions can be found at:  `results/<OUT_DIR>/<test_name>/<test_name>_trace`  
+* If there are multiple kernels in a test, then traces will be generated in each kernel folder i.e, `results/<OUT_DIR>/<test_name>/kernel_X/tracemon_X_X_X.out`  
+ where, kernel_X refers to kernel_number and tracemon_X_X_X refers to {kernel_number, workgroup_number and wavefront_number respectively.}
+* Generated trace with only opcodes can be found at:  `results/<OUT_DIR>/<test_name>/<test_name>/kernel_X/<test_name>_trace_X_X_X.verilog`  
+* Reference (Golden) trace with only opcodes can be found at:  `results/<OUT_DIR>/<test_name>/<test_name>/kernel_X/<test_name>_trace_X_X_X.gold` 
 * To do a diff and find out, where the test is failing, do:  
-  `diff <test_name>_trace_X_X_X.gold <test_name>_trace_X_X_X.verilog`
+ `diff <test_name>_trace_X_X_X.gold <test_name>_trace_X_X_X.verilog`
 
 **Opening waveforms using vcs DVE for debug:**  
 1. Make sure the `vcs dve` is in your $PATH.  
 2. `cd $TOP_DIR/src/verilog/tb/results/<OUT_DIR>/<test_name>`  
 3. make browse  
 
-###Synthesis
-To perform hardware analysis such as area and power, a separate set of scripts is needed. **TO BE UPDATED SOON**  
+###Synthesis - **TO BE UPDATED SOON**  
+To perform hardware analysis such as area and power, a separate set of scripts is needed. 
 
-### Generating Multi2Sim traces  
-The steps to generate golden reference traces from Multi2Sim simulator. **TO BE UPDATED SOON**
+### Generating Multi2Sim traces  - **TO BE UPDATED SOON**  
+The steps to generate golden reference traces from Multi2Sim simulator. 
