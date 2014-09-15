@@ -16,6 +16,7 @@ MIAOW is being released in phases as we complete the necessary preparation and p
 * RTL implementation of MIAOW GPU
 * Testbench for verification
 * Benchmarks (instruction and data traces) that are known to run on MIAOW (derived from AMD APP SDK)
+* FPGA bootstrapping framework
 
 ## Future
 * Synthesis scripts for area and power analysis
