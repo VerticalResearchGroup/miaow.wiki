@@ -1,8 +1,9 @@
 MIAOW was developed using Synopsys VCS. As such the majority of the infrastructure for running tests and analysis is built around VCS. When building or running the tests, it is assumed that the user has sourced the environment script that comes with a VCS install. The build also makes use of PERL for template expansion of certain files. Building of MIAOW has been tested on Linux systems only.
 
-Dependencies invloved: Synopsys VCS Simulator
-
-####Following are the detailed steps one need to follow to build the MIAOW and its associated testbench:
+####Building MIAOW
+Dependencies invloved: **Synopsys VCS Simulator**  
+ 
+Following are the detailed steps one need to follow to build the MIAOW and its associated testbench:
 
 1. Once the MIAOW repo is cloned to your local machine, `$TOP_DIR` is the top directory of the MIAOW folder.  
 2. Go to the testbench folder of the repo  
@@ -23,10 +24,12 @@ The unit tests are focused on verifying the functional correctness of the implem
 Following steps will walk you through to run unit tests and benchmarks in MIAOW:
 
 1. `cd $TOP_DIR/src/verilog/tb`  
-2. run.pl in the tb folder is the script to run tests and benchmarks on MIAOW GPU. Below is the invokation of the script to specify the test from a test group/benchmarks and produce the results in an OUT_DIR.  
+2. run.pl in the tb folder is the script to run tests and benchmarks on MIAOW GPU. Below is the invokation of the script to specify the test from a test group/benchmarks and produce the results in an OUT_DIR. 
+ 
     `run.pl -r <TEST_GROUP> -t <TEST_NAME> -o <OUT_DIR>`  
+
     where:  
-    **TEST_GROUP** - is the test group present at `$TOP_DIR/src/sw/` hierarchy 
+    **TEST_GROUP** - is the test group present at `$TOP_DIR/src/sw/` hierarchy   
                0 - benchmarks  
                1 - miaow_unit_tests    
                2 - rodinia   
@@ -34,9 +37,10 @@ Following steps will walk you through to run unit tests and benchmarks in MIAOW:
     **TEST_NAME**: regular expression that matches the test name. If you want only one test, just type the name of the test.  If you want all the tests to be executed, type *.  
     Ex:   
         "Binary" executes the BinarySearch benchmark   
-        "test_00" executes all the unit tests whose name starts with test_00 [See `$TOP_DIR/src/sw/{benchmarks, miaow_unit_tests}` folder to have a look on all test names]  
+        "test_00" executes all the unit tests whose name starts with test_00  
+        [See `$TOP_DIR/src/sw/{benchmarks, miaow_unit_tests}` folder to have a look on all test names]  
   
-    **OUT_DIR**: name of the directory where the results will be written. After the test finishes, this directory will be in this path: `$TOP_DIR/src/verilog/tb/results/<OUT_DIR>` folder.  
+    **OUT_DIR**: name of the directory where the results will be written. After the test finishes, the `OUT_DIR` will be in this path: `$TOP_DIR/src/verilog/tb/results/<OUT_DIR>` folder.  
 
 
 
