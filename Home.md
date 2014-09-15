@@ -27,10 +27,14 @@ MIAOW can be used under a variety of situations, some straightforward and others
 
 ## Basic
 * [Architecture Overview](https://github.com/VerticalResearchGroup/miaow/wiki/Architecture-Overview)
-* [Build](https://github.com/VerticalResearchGroup/miaow/wiki/Build)
-* [Regression Tests](https://github.com/VerticalResearchGroup/miaow/wiki/Regression-Tests)
 * [Frequently Asked Questions](https://github.com/VerticalResearchGroup/miaow/wiki/FAQ)
-* [Neko FPGA](https://github.com/VerticalResearchGroup/miaow/wiki/Neko)
+
+## Usage
+The below documentation is organized based on complexity of the use case.
+
+* [Bringup and Verification](https://github.com/VerticalResearchGroup/miaow/wiki/Bringup-and-Verification) - Setup of a MIAOW build and running of tests to verify that synthesis was successful.
+* [Extension and Verification](https://github.com/VerticalResearchGroup/miaow/wiki/Regression-Tests) - Extending MIAOW to support additional instructions and how to generate unit tests for the new functionality.
+* [Neko](https://github.com/VerticalResearchGroup/miaow/wiki/Neko) - FPGA bringup of MIAOW.
 
 ## Design Documents
 * [MIAOW Architecture Whitepaper](https://raw.githubusercontent.com/wiki/VerticalResearchGroup/miaow/files/MIAOW_Architecture_Whitepaper.pdf) (PDF)
