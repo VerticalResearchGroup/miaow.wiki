@@ -30,7 +30,7 @@ MIAOW can be used under a variety of situations, some straightforward and others
 * [Build](https://github.com/VerticalResearchGroup/miaow/wiki/Build)
 * [Regression Tests](https://github.com/VerticalResearchGroup/miaow/wiki/Regression-Tests)
 * [Frequently Asked Questions](https://github.com/VerticalResearchGroup/miaow/wiki/FAQ)
-* [Neko](https://github.com/VerticalResearchGroup/miaow/wiki/Neko)
+* [Neko FPGA](https://github.com/VerticalResearchGroup/miaow/wiki/Neko)
 
 ## Design Documents
 * [MIAOW Architecture Whitepaper](https://raw.githubusercontent.com/wiki/VerticalResearchGroup/miaow/files/MIAOW_Architecture_Whitepaper.pdf) (PDF)
