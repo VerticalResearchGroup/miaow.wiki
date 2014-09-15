@@ -44,17 +44,30 @@ Following steps will walk you through to run unit tests and benchmarks in MIAOW:
 
 Examples: 
 `run.pl -r 0 -t BinarySearch -o bs_1`  
-Runs binary search and dumps the results on the `$TOP_DIR/src/verilog/tb/results/bs_1` folder.  
+Runs binary search and dumps the results in `$TOP_DIR/src/verilog/tb/results/bs_1` folder.  
 
-*Use `run.pl -h` for details about other options, including -w for dumping waveforms.
+*Use `run.pl -h` for details about other options, including -w for dumping waveforms.*
 
 The contents of the `$TOP_DIR/src/verilog/tb/results/<OUT_DIR>` is explained below:  
-* Trace comparison summary can be found at `results/<OUT_DIR>/summary.txt` 
-* Test run log can be found at `results/<OUT_DIR>/<test_name>/run.log`  
-* Generated trace can be found at `results/<OUT_DIR>/<test_name>/tracemon.out`  
-* Reference trace can be found at `results/<OUT_DIR>/<test_name>/<test_name>_trace`  
+* Trace comparison summary and to check whether the test/s FAILED or PASSED can be found at:   
+  `results/<OUT_DIR>/summary.txt` 
+* Test run log can be found at: `results/<OUT_DIR>/<test_name>/run.log`  
+* Generated trace with list of instructions can be found at: 
+  `results/<OUT_DIR>/<test_name>/tracemon.out`    
+* Reference (Golden) trace with list of instructions can be found at:
+  `results/<OUT_DIR>/<test_name>/<test_name>_trace`  
+* If there are multiple kernels in a test, then traces will be generated in each kernel folder i.e,   
+ `results/<OUT_DIR>/<test_name>/kernel_X/tracemon_X_X_X.out`  
+  where, kernel_X refers to kernel_number and tracemon_X_X_X refers to {kernel_number, workgroup_number and wavefront_number respectively.}
+* Generated trace with only opcodes can be found at:  
+ `results/<OUT_DIR>/<test_name>/<test_name>/kernel_X/<test_name>_trace_X_X_X.verilog`  
+* Reference (Golden) trace with only opcodes can be found at:  
+ `results/<OUT_DIR>/<test_name>/<test_name>/kernel_X/<test_name>_trace_X_X_X.gold` 
+* To do a diff and find out, where the test is failing, do:  
+  `diff <test_name>_trace_X_X_X.gold <test_name>_trace_X_X_X.verilog`
 
-Opening waveforms using vcs DVE for debug:  
+
+Opening waveforms using vcs DVE for debug: 
 Dir:  results/<batch_dir>/<test_name>
 make browse
 
