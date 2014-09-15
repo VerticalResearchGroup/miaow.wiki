@@ -44,6 +44,9 @@ One question asked by many people is whether MIAOW is a realistic implementation
 ## Fetch Bandwidth
 MIAOW's fetch unit currently fetches a single instruction at a time whereas the GCN documentation specifies a 16 or 32 instruction fetch. This we speculate to be due to a cache line alignment. The bandwidth of the fetch unit is highly dependent on the memory used to store instructions and is therefore highly subject to change. For this reason we focused on making the fetch unit easily modifiable instead of trying to settle on a hard bandwidth size.
 
+##Wavepool slots 
+Based on the back-of-the-envelope analysis of load balance, we decided on 6 wavepool slots. Our design evaluations show that all 6 slots of the wavepool are filled 50% of the time - suggesting that this is a reasonable and balanced estimate considering our fetch bandwidth. We expect the GCN design to have many more slots to accommodate the wider fetch. The number of queue slots is parameterized and can be easily changed. Since this pipeline stage has smaller area, it has less impact on area and power.
+
 ## Issue Rate
 The issue rate of one instruction per cycle was designed to match that of the fetch bandwidth. Increasing it would require additional read ports for the register files for obvious reasons, as stalling on register file reads effectively negates any advantage that might be gained from issuing multiple instructions in a single cycle. The GCN documentation referenced by the team indicates an issue width of five instructions, implying a one scalar and four vector instructions combination.
 
