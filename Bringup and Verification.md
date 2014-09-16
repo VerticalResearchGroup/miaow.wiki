@@ -36,7 +36,7 @@ Following steps will walk you through to run unit tests and benchmarks in MIAOW:
                1 - miaow_unit_tests    
                2 - rodinia   
 
-    **TEST_NAME**: regular expression that matches the test name. If you want only one test, just type the name of the test.  If you want all the tests to be executed, type *.
+    **TEST_NAME**: regular expression that matches the test name. If you want only one test, just type the name of the test.  If you want all the tests to be executed, type *.  
     Ex:
         "Binary" executes the BinarySearch benchmark   
         "test_00" executes all the unit tests whose name starts with test_00  
