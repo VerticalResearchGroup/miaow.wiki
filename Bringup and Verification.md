@@ -1,10 +1,11 @@
 MIAOW was developed using Synopsys VCS. As such the majority of the infrastructure for running tests and analysis is built around VCS. When building or running the tests, it is assumed that the user has sourced the environment script that comes with a VCS install. The build also makes use of PERL for template expansion of certain files. Building of MIAOW has been tested on Linux systems only.
 
 ####Building MIAOW
+Dependencies involved: 
 * PERL
 * Synopsys VCS Simulator
  
-The following are step by step instructions for building MIAOW and running various unit tests and benchmarks.
+The following are the step by step instructions for building MIAOW and running various unit tests and benchmarks.
 
 1. Clone MIAOW to a local directory. We will reference it as `$TOP_DIR` in the following steps.
 2. Go to the testbench folder  
