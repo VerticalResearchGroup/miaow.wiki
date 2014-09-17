@@ -2,4 +2,3 @@ A variety of case studies was conducted by the Vertical Research Group. This pag
 
 CASE STUDIES will be updated as separate branches to the main repo release. This is done keeping in mind that users should not get confused with case-study implementation and details before getting familiarised with the basic infrastructure and micro-architecture. 
 
-**TO BE UPDATED SOON [By Mid October]**
