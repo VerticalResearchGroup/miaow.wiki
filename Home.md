@@ -38,12 +38,10 @@ The below documentation is organized based on complexity of the use case.
 
 ## Design Documents
 * [MIAOW Architecture Whitepaper](https://raw.githubusercontent.com/wiki/VerticalResearchGroup/miaow/files/MIAOW_Architecture_Whitepaper.pdf) (PDF)
-* AMD Southern Islands ISA
+* [AMD Southern Islands ISA](http://developer.amd.com/wordpress/media/2012/12/AMD_Southern_Islands_Instruction_Set_Architecture.pdf) (PDF)
 
 ## Research
 * [Case Studies](https://github.com/VerticalResearchGroup/miaow/wiki/Case-Studies)
-
-## Hardware
 
 # Credits
 * Raghuraman Balasubramanian
