@@ -67,5 +67,5 @@ Running benchmarks and tests produce variety of outputs, including instruction t
 2. `cd $TOP_DIR/src/verilog/tb/results/<OUT_DIR>/<test_name>`  
 3. make browse  
 
-###Synthesis - **TO BE UPDATED SOON**  
-To perform hardware analysis such as area and power, a separate set of scripts is needed.
+###Synthesis - **TO BE UPDATED SOON (By End September)**  
+To perform hardware analysis such as area and power, a separate set of scripts is needed. 
