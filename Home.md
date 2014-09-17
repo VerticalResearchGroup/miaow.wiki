@@ -33,7 +33,7 @@ MIAOW can be used under a variety of situations, some straightforward and others
 The below documentation is organized based on complexity of the use case.
 
 * [Bringup and Verification](https://github.com/VerticalResearchGroup/miaow/wiki/Bringup-and-Verification) - Setup of a MIAOW build and running of tests to verify that synthesis was successful.
-* [Extension and Verification](https://github.com/VerticalResearchGroup/miaow/wiki/Regression-Tests) - Extending MIAOW to support additional instructions and how to generate unit tests for the new functionality.
+* [Extension and Verification](https://github.com/VerticalResearchGroup/miaow/wiki/Extension-and-Verification) - Extending MIAOW to support additional instructions and how to generate unit tests for the new functionality.
 * [Neko](https://github.com/VerticalResearchGroup/miaow/wiki/Neko) - FPGA bringup of MIAOW.
 
 ## Design Documents
