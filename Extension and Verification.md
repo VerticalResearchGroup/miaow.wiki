@@ -29,20 +29,20 @@ Just to give an overview of how to generate an unit test for a new instruction s
      n - Number of tests to generate  
      u - Create unit tests (i, c, w, n are overridden)  
 
-     Example: `./siagen -i 10:10:10:10 -r 12:12 -m 10000 -c 10 -t 10 -w 1 -n 10 -u 1`  
+     Example:   
+     `./siagen -i 10:10:10:10 -r 12:12 -m 10000 -c 10 -t 10 -w 1 -n 10 -u 1`  
      The above command creates unit tests for all the instructions, each unit test having the following files:  
      * unit_test_config.txt - The configuration file consisting information about number of threads, LDS size and the input values to 12 scalar/vector registers.  
-     * unit_test_data.mem - The data memory dump with data values for the LDS size of 10000 bytes.
+     * unit_test_data.mem - The data memory dump with data values for the LDS size of 10000 bytes.   
      * unit_test_instr.mem - The instruction memory dump.  
-
 
      *NOTE:* During unit tests generation, parameters are i, c, w, n are overridden - meaning their effect is not considered.  
 
 5. The unit tests are generated in the same folder. Copy over them to `$TOP_DIR/src/sw/miaow_unit_tests` to generate reference (golden) traces using multi2sim. 
 
 ### Generating Multi2Sim traces  - **TO BE UPDATED SOON (By End September)**  
-The steps to generate golden reference traces from Multi2Sim simulator.
+Multi2Sim is the reference simulator used to generate the golden traces for unit tests and the benchmarks. The steps to generate golden reference traces from Multi2Sim simulator will be updated here soon.
 
 ##Workload Development
 
-MIAOW also has a series of more intensive benchmarks that exercise the compute unit more extensively. These include AMD APP OpenCL kernels located at `$TOP_DIR/src/sw/benchmarks` and also Rodini Suite located at `$TOP_DIR/src/sw/roindia`.
+MIAOW also has a series of more intensive benchmarks that exercise the compute unit more extensively. These include AMD APP OpenCL kernels located at `$TOP_DIR/src/sw/benchmarks` and also Rodinia Suite located at `$TOP_DIR/src/sw/ronidia`. MIAOW supports all of the AMD APP kernels and only 5 of the Rodinia OpenCL kernels. Users of this tool can start developing the support for more kernels.
