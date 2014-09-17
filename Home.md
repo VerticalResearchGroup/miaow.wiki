@@ -20,7 +20,9 @@ MIAOW is being released in phases as we complete the necessary preparation and p
 
 ## Future
 * Synthesis scripts for area and power analysis
-* Patch for multi2sim simulator to generate instruction traces
+* Patch for multi2sim simulator to generate reference instruction traces
+* Case Studies Documentation
+* Workload development
 
 # Documentation
 MIAOW can be used under a variety of situations, some straightforward and others not so. Documentation is split across both this wiki as well as third party links where relevant.
