@@ -44,9 +44,7 @@ Following steps will walk you through to run unit tests and benchmarks in MIAOW:
   
     **OUT_DIR**: name of the directory where the results will be written. After the test finishes, the `OUT_DIR` will be in this path: `$TOP_DIR/src/verilog/tb/results/<OUT_DIR>` folder.  
 
-Examples:
-`run.pl -r 0 -t BinarySearch -o bs_1`
-Runs binary search and dumps the results in `$TOP_DIR/src/verilog/tb/results/bs_1` folder.
+Example:  `run.pl -r 0 -t BinarySearch -o bs_1`  -  Runs binary search and dumps the results in `$TOP_DIR/src/verilog/tb/results/bs_1` folder.
 
 *Use `run.pl -h` for details about other options, including -w for dumping waveforms.*
 
