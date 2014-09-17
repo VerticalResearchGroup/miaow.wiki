@@ -63,6 +63,8 @@ The content of the `$TOP_DIR/src/verilog/tb/results/<OUT_DIR>` is explained belo
  `diff <test_name>_trace_X_X_X.gold <test_name>_trace_X_X_X.verilog`
 
 **Opening waveforms using vcs DVE for debugging:**  
+Running benchmarks and tests produce variety of outputs, including instruction traces and waveforms. To view the waveform using VCS, follow the steps below:
+
 1. Make sure the `vcs dve` is in your $PATH.  
 2. `cd $TOP_DIR/src/verilog/tb/results/<OUT_DIR>/<test_name>`  
 3. make browse  
