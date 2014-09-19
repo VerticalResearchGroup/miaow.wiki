@@ -45,6 +45,11 @@ The below documentation is organized based on complexity of the use case.
 ## Research
 * [Case Studies](https://github.com/VerticalResearchGroup/miaow/wiki/Case-Studies)
 
+# Contributing
+The Vertical Research Group welcomes anyone who wishes to contribute to MIAOW's development. As previously noted MIAOW is primarily an implementation of a GPU's compute unit. To produce a functional graphics card would require several peripheral modules that interface with the host system, memory, and of course provide video output. The subset of the Southern Islands ISA MIAOW supports would also need to be expanded to also include instructions related to graphics operations. Another substantial component would be a module to handle texture operations, which requires some specialized logic relative to the rest of the GPU.
+
+As MIAOW is hosted on github, we intend to make use of github's facilities for reviewing and accepting contributions. We will **not** ask for copyright assignment of contributions, simply that any contributions be made available under the 3-clause BSD license.
+
 # Credits
 * Raghuraman Balasubramanian
 * Mario Paulo Drumond
