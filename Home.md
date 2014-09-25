@@ -1,5 +1,3 @@
-**NOTE: SOURCE CODE IS IN THE PROCESS OF BEING ORGANIZED FOR RELEASE, THIS IS PRELIMINARY DOCUMENTATION**
-
 # Background
 MIAOW (pronounced me-ow) [Many-core Integrated Accelerator Of Waterdeep/Wisconsin] is an open source GPU created by the [Vertical Research Group](http://research.cs.wisc.edu/vertical/wiki/) at the University of Wisconsin-Madison led by Professor Karu Sankaralingam. Based off of the publicly released Southern Islands ISA by AMD, MIAOW implements a compute unit suitable for performing architecture analysis and experimentation with GPGPU workloads. In addition to the Verilog HDL composing the compute unit, MIAOW also includes a suite of unit tests and benchmarks for regression testing.
 
