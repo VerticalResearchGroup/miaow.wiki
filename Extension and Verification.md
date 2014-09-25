@@ -45,4 +45,4 @@ Multi2Sim is the reference simulator used to generate the golden traces for unit
 
 ##Workload Development
 
-MIAOW also has a series of more intensive benchmarks that exercise the compute unit more extensively. These include AMD APP OpenCL kernels located at `$TOP_DIR/src/sw/benchmarks` and also Rodinia Suite located at `$TOP_DIR/src/sw/ronidia`. MIAOW supports all of the AMD APP kernels and only 5 of the Rodinia OpenCL kernels. Users of this tool can start developing the support for more kernels.
+MIAOW also has a series of more intensive benchmarks that exercise the compute unit more extensively. These include AMD APP OpenCL kernels located at `$TOP_DIR/src/sw/benchmarks` and also Rodinia Suite located at `$TOP_DIR/src/sw/ronidia`. MIAOW supports all of the AMD APP kernels and five of the Rodinia OpenCL kernels. Users of this tool can start developing the support for more kernels.
