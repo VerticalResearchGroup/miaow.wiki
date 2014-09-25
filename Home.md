@@ -36,7 +36,7 @@ The below documentation is organized based on complexity of the use case.
 
 * [Bringup and Verification](https://github.com/VerticalResearchGroup/miaow/wiki/Bringup-and-Verification) - Setup of a MIAOW build and running of tests to verify that synthesis was successful.
 * [Extension and Verification](https://github.com/VerticalResearchGroup/miaow/wiki/Extension-and-Verification) - Extending MIAOW to support additional instructions and how to generate unit tests for the new functionality.
-* Micro-architectural Extension and Verification - Examples of how to make changes to MIAOW's micro-architecture in the form of case studies.
+* Micro-architectural Extension and Verification - Examples of how to make changes to MIAOW's micro-architecture in the form of case studies. **TODO**
 * [Neko](https://github.com/VerticalResearchGroup/miaow/wiki/Neko) - FPGA bringup of MIAOW.
 
 ## Design Documents
