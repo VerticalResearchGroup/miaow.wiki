@@ -11,13 +11,14 @@ MIAOW is licensed under the 3-clause BSD license.
 MIAOW is being released in phases as we complete the necessary preparation and packaging. Be sure to check this section to see what has been made available and what we hope to make available in the near future.
 
 ## Available
-* RTL implementation of MIAOW GPU
+* RTL implementation of MIAOW compute unit
 * Testbench for verification
 * Benchmarks (instruction and data traces) that are known to run on MIAOW (derived from AMD APP SDK)
 * FPGA bootstrapping framework
 
 ## Future
 * Synthesis scripts for area and power analysis
+* Dispatcher for controlling multiple CUs
 * Patch for multi2sim simulator to generate reference instruction traces
 * Case Studies Documentation
 * Workload development
