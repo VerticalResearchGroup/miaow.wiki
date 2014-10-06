@@ -1,5 +1,22 @@
 MIAOW was developed using Synopsys VCS. As such the majority of the infrastructure for running tests and analysis is built around VCS. When building or running the tests, it is assumed that the user has sourced the environment script that comes with a VCS install. The build also makes use of PERL for template expansion of certain files. Building of MIAOW has been tested on Linux systems only.
 
+####Files
+Very briefly, the following maps a few of the top level directories/Verilog files with the architecture diagram of the compute unit.
+
+The compute_unit directory provides the wrapper for everything seen in the diagram save for the instruction buffer, LDS, and GPU memory. While there is an instr_buffer directory, it is primarily for simulation purposes and is one of the modules that would need technology specific replacements. The wavepool directory is effectively self-explanatory in what it maps to. The Decode and Schedule stage is composed of the decode, issue, and exec directories. Decode and issue are more or less self-explanatory. The exec module is used to generate masks to indicate which of the ALUs in the vector ALU will actually have a thread running on them.
+
+The ALUs themselves are broken down even further. The control logic is located in their respective folders, salu for the scalar ALU and simd and simf for the two vector ALU vairants, one supporting integer and the other supporting floating point operations. The actual ALU implementation shared by all of them however is located in the alu directory. The ALU module is a parametrized implementation that changes depending on what the instantiating statement sets.
+
+The remaining memory resources, the scalar and vector register files and the load store unit, are implemented in the respective sgpr, vgpr, and lsu directories.
+
+Of the remaining directories, the following is a quick rundown.
+
+* common - Shared logic used by several modules.
+* fpga - FPGA specific logic.
+* memory - Software based memory implementation used for simulation purposes.
+* rfa - Register access mediator.
+* tracemon - Testing harness used to generate instruction traces.
+
 ####Building MIAOW
 Dependencies involved: 
 * PERL
