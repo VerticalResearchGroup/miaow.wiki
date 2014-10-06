@@ -1,7 +1,9 @@
 MIAOW was developed using Synopsys VCS. As such the majority of the infrastructure for running tests and analysis is built around VCS. When building or running the tests, it is assumed that the user has sourced the environment script that comes with a VCS install. The build also makes use of PERL for template expansion of certain files. Building of MIAOW has been tested on Linux systems only.
 
 ####Files
-Very briefly, the following maps a few of the top level directories/Verilog files with the architecture diagram of the compute unit.
+Very briefly, the following maps a few of the top level directories/Verilog files with the architecture diagram of the compute unit. For a lower level and more detailed explanation of the architecture, please refer to the [MIAOW Architecture Whitepaper](https://raw.githubusercontent.com/wiki/VerticalResearchGroup/miaow/files/MIAOW_Architecture_Whitepaper.pdf).
+
+[[files/miaow-cu.png]]
 
 The compute_unit directory provides the wrapper for everything seen in the diagram save for the instruction buffer, LDS, and GPU memory. While there is an instr_buffer directory, it is primarily for simulation purposes and is one of the modules that would need technology specific replacements. The wavepool directory is effectively self-explanatory in what it maps to. The Decode and Schedule stage is composed of the decode, issue, and exec directories. Decode and issue are more or less self-explanatory. The exec module is used to generate masks to indicate which of the ALUs in the vector ALU will actually have a thread running on them.
 
