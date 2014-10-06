@@ -18,7 +18,7 @@ MIAOW is being released in phases as we complete the necessary preparation and p
 
 ## Future
 * Synthesis scripts for area and power analysis
-* Dispatcher for controlling multiple CUs
+* Verilog for hardware dispatcher for controlling multiple CUs
 * Patch for multi2sim simulator to generate reference instruction traces
 * Case Studies Documentation
 * Workload development
