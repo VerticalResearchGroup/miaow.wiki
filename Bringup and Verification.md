@@ -1,4 +1,6 @@
-MIAOW was developed using Synopsys VCS. As such the majority of the infrastructure for running tests and analysis is built around VCS. When building or running the tests, it is assumed that the user has sourced the environment script that comes with a VCS install. The build also makes use of PERL for template expansion of certain files. Building of MIAOW has been tested on Linux systems only.
+MIAOW was developed using Synopsys VCS 2012. As such the majority of the infrastructure for running tests and analysis is built around VCS. When building or running the tests, it is assumed that the user has sourced the environment script that comes with a VCS install. The build also makes use of PERL for template expansion of certain files. Building of MIAOW has been tested on Linux systems only.
+
+If you encounter difficulties building MIAOW with a different version of VCS or if you wish to develop build infrastructure for a different toolchain, we would welcome collaboration and patches.
 
 ####Files
 Very briefly, the following maps a few of the top level directories/Verilog files with the architecture diagram of the compute unit. For a lower level and more detailed explanation of the architecture, please refer to the [MIAOW Architecture Whitepaper](https://raw.githubusercontent.com/wiki/VerticalResearchGroup/miaow/files/MIAOW_Architecture_Whitepaper.pdf).
