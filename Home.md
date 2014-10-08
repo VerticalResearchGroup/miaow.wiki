@@ -50,6 +50,9 @@ The Vertical Research Group welcomes anyone who wishes to contribute to MIAOW's 
 
 As MIAOW is hosted on github, we intend to make use of github's facilities for reviewing and accepting contributions. We will **not** ask for copyright assignment of contributions, simply that any contributions be made available under the 3-clause BSD license.
 
+# Contact
+You can contact us via the email miaowgpu@cs.wisc.edu or participate in group discussions at miaowgpu@googlegroups.com.
+
 # Credits
 * Raghuraman Balasubramanian
 * Mario Paulo Drumond
