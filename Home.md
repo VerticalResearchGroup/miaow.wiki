@@ -27,6 +27,7 @@ MIAOW is being released in phases as we complete the necessary preparation and p
 MIAOW can be used under a variety of situations, some straightforward and others not so. Documentation is split across both this wiki as well as third party links where relevant.
 
 ## Basic
+* [2014 MIAOW Poster](https://raw.githubusercontent.com/wiki/VerticalResearchGroup/miaow/files/MIAOW_Poster.pdf) (PDF)
 * [Architecture Overview](https://github.com/VerticalResearchGroup/miaow/wiki/Architecture-Overview)
 * [Frequently Asked Questions](https://github.com/VerticalResearchGroup/miaow/wiki/FAQ)
 
