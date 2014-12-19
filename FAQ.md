@@ -106,9 +106,9 @@ While we understand that 64-bit support is highly desirable, it was ultimately c
 
 In our opinion, this is a minor issue and not an architecture/microarchitecture issues. It is a datapath module availability that can addressed in many ways by individually researchers if necessary - co-simulation with a PLI/behavioral 64-bit module and a black-boxed area estimate for example.
 
-**Q8: Discrepancies between github release and design? RTL model of Ultra-threaded dispatcher not yet in repo? 
+**Q8: Discrepancies between github release and design? RTL model of Ultra-threaded dispatcher not yet in repo?** 
 
-We thank the reviewer for the detailed comments. We have fixed these discrepancies to the best of our knowledge. The github release was an old one and it has been updated all with the recent changes. Now, you must be able to see all 64 bit instructions being decoded in “decode” units of the source code. In a design of this size we are sure inconsistencies still remain. This is why our RTL is released OPEN SOURCE for others to verify and improve for themselves.
+We thank our reviewers for the detailed comments about the codebase. We have fixed these discrepancies to the best of our knowledge. The github release was an old one and it has been updated all with the recent changes. Now, you must be able to see all 64 bit instructions being decoded in “decode” units of the source code. In a design of this size we are sure inconsistencies still remain. This is why our RTL is released OPEN SOURCE for others to verify and improve for themselves.
 
 Yes, global memory and device memory are interchangeable in NVIDIA, but the point was to correlate each definition in OpenCL to NVIDIA’s CUDA terminology. 
 
@@ -128,24 +128,30 @@ Yes, the Rodinia suite do contain 64-bit floating point operations, and that is 
 Breakdown of power reports is as follows:
 
 *Frontend (FQDS)
-
-			Fetch Unit			 	: 7.21mW
-			Wavepool				 	: 49.9mW
-			Decode					 	:	6.54mW
-			Issue						 	:	39.3mW
-			Instruction Queue	:	8.28mW
-			Total(FQDS)			 	:	111.23mW	
+    
+		| Unit					    | Power (mW) |
+		|-------------------|:----------:|
+		|	Fetch Unit			  | 	7.21     |   
+		|	Wavepool				  |	: 49.9     |   
+		|	Decode					  |	:	6.54     |   
+		|	Issue						  |	:	39.3     |  
+		|	Instruction Queue |	:	8.28     |  
+		|-------------------|:----------:|
+		|	Total(FQDS)			  |	:	111.23   |  
 
 *Functional Units
 
-			SIMF(Floating point units)	:	67.6mW * 4 = 270.4mW
-			SIMD(Integer units)					:	53.2mW * 4 = 212.8.4mW
-			Scalar ALU									:	2.32mW
-			Exec												:	16.4mW
-			LSU													:	91.6mW
-			Total (FU)									:	593.52mW
+		|           Unit					   |       Power (mW)    |
+		|----------------------------|:-------------------:|
+	  |	SIMF(Floating point units) | 67.6 * 4 = 270.4    |
+	  |	SIMD(Integer units)				 | 53.2 * 4 = 212.8.4  |
+	 	|	Scalar ALU								 | 2.32                |
+	 	|	Exec											 | 16.4								 |
+	 	|	LSU												 | 91.6								 |
+		|----------------------------|:-------------------:|
+	 	|	Total (FU)								 | 593.52							 |
 
-*RegFile													: 144.3mW	
+*RegFile													 144.3mW	
 			
 		**Total CU	: 849.09mW**
 											
@@ -161,7 +167,6 @@ Breakdown of power reports is as follows:
 
 * Explain tables and figures in more detail
 Because of space limits this is the best we can do. We have improved the exposition to some extent and removed in table in this revision.
-
 
 
 
