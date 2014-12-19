@@ -143,11 +143,11 @@ Breakdown of power reports is as follows:
 		Scalar ALU                 - 2.32mW   
 		Exec                       - 16.4mW								
 		LSU                        - 91.6mW								
-		Total (FU)                 - 593.52mW							
-
-	  RegFile										 - 144.3mW	
+		Total (FU)                 - 593.52mW
+		
+		RegFile										 - 144.3mW	
 			
-		**Total CU	- 849.09mW**
+**Total CU	- 849.09mW**
 											
 *FO4 can be calculated trivially from the information available in the paper. We leave it up to readers that are interested in those numbers to perform it. Readers can use their own rule of thumb of 350lambda or 500lambda or something else.
 
