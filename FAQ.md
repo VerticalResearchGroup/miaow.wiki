@@ -129,26 +129,25 @@ Breakdown of power reports is as follows:
 
 *Frontend (FQDS)
     
-		Fetch Unit- 7.21mW     	
-		Wavepool- 49.9mW         
-		Decode- 6.54mW          
-		Issue- 39.3mW       
-		Instruction Queue- 8.28mW         
-		Total(FQDS)- 111.23mW   	   
+		Fetch Unit         - 7.21mW     	
+		Wavepool           - 49.9mW         
+		Decode             - 6.54mW          
+		Issue              - 39.3mW       
+		Instruction Queue  - 8.28mW         
+		Total(FQDS)        - 111.23mW   	   
 
 *Functional Units
 
-		SIMF(Floating point units)- 67.6mW * 4 = 270.4mW    
-		SIMD(Integer units)-        53.2mW * 4 = 212.8.4mW  
-		Scalar ALU- 								2.32mW   
-		Exec-												16.4mW								
-		LSU-												91.6mW								
-		Total (FU)-									593.52mW							
+		SIMF(Floating point units) - 67.6mW * 4 = 270.4mW    
+		SIMD(Integer units)        - 53.2mW * 4 = 212.8.4mW  
+		Scalar ALU                 - 2.32mW   
+		Exec                       - 16.4mW								
+		LSU                        - 91.6mW								
+		Total (FU)                 - 593.52mW							
 
+	  RegFile										 - 144.3mW	
 			
-			RegFile													 144.3mW	
-			
-		**Total CU	: 849.09mW**
+		**Total CU	- 849.09mW**
 											
 *FO4 can be calculated trivially from the information available in the paper. We leave it up to readers that are interested in those numbers to perform it. Readers can use their own rule of thumb of 350lambda or 500lambda or something else.
 
