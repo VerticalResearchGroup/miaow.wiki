@@ -66,29 +66,23 @@ NO. MIAOW attempts to do just the programmable part of what modern GPUs do - in 
 
 MIAOW RTL and benchmarks are released under a relatively permissive license 3-clause BSD license. See our LICENSE file for details. The multi2sim verification/reference simulator with our patches is released under a GPL license.
 
-##Below are some set of questions frequently asked by some of the Users/Reviwers:
+###Below are some set of questions frequently asked by some of the Users/Reviwers:
 
-Q1: How do you inject confidence into potential users of this new simulator, given that it has no reference to compare with?  RTL model -- not the best choice for architecture and microarchitecture.
+**Q1: How do you inject confidence into potential users of this new simulator, given that it has no reference to compare with?  RTL model -- not the best choice for architecture and microarchitecture research?**
 
-Yes we agree RTL model is not the choice of architecture/microarchitecture design space exploration nor are we recommending that. Our Github has a more detailed discussion of when to use and when to not use MIAOW.  In particular MIAOW should be used for: Understanding microarchitecture design and complexity effects of an idea (see case study 1 and 2). Without RTL this gets overlooked and is underappreciated. Understanding physical design implications of mechanisms (pretty much any reliability study requires low level RTL to be meaningful. Two recent papers have shown fault injection in high level simulators provide poor understanding of underlying behaviors. [hpca-14 “Understanding the Impact of Gate-Level Physical Reliability Effects on Whole Program Execution.”]
+Yes we agree RTL model is not the choice of architecture/microarchitecture design space exploration nor are we recommending that. Our Github has a more detailed discussion of when to use and when to not use MIAOW. In particular MIAOW should be used for: Understanding microarchitecture design and complexity effects of an idea (see case study 1 and 2). Without RTL this gets overlooked and is underappreciated. Understanding physical design implications of mechanisms (pretty much any reliability study requires low level RTL to be meaningful. Two recent papers have shown fault injection in high level simulators provide poor understanding of underlying behaviors. One of them is in hpca-14 -- “Understanding the Impact of Gate-Level Physical Reliability Effects on Whole Program Execution.”
 
-		Regarding the “confidence” we re-emphasize MIAOW is NOT  meant to reproduce any known microarchitecture. It is one design (in our opinion reasonable and good design) of the Southern Islands ISA. All of the design decisions are documented in this paper (and in our github documents). Of course it is different from any GPU product. As far as we can tell many of the design decisions we made are similar and stand scrutiny when investigated in the light of what real products have. We have had product teams at AMD look at it and no one has said any of our design decisions are “incorrect” - we have received comments to the effect: “this all looks reasonable.” The area estimates are similar and differences can be attributed to things like datapath modules and not the organization of the hardware. In our opinion a tool like MIAOW is far more credible than many architecture simulators - reasonable people can disagree on this. For example, the WDDD paper “gem5, GPGPU-Sim, McPAT, GPUWattch, "Your favorite simulator here" Considered Harmful, WDDD 2014” outlines the outright howlers that are presents in today’s widely used architecture simulators which in our opinion has created misplaced confidence in architecture simulators.
+Regarding the “confidence” we re-emphasize MIAOW is NOT  meant to reproduce any known microarchitecture. It is one design (in our opinion reasonable and good design) of the Southern Islands ISA. All of the design decisions are documented in this paper (and in our github documents). Of course it is different from any GPU product. As far as we can tell many of the design decisions we made are similar and stand scrutiny when investigated in the light of what real products have. We have had product teams at AMD look at it and no one has said any of our design decisions are “incorrect” - we have received comments to the effect: “this all looks reasonable.” The area estimates are similar and differences can be attributed to things like datapath modules and not the organization of the hardware. In our opinion a tool like MIAOW is far more credible than many architecture simulators - reasonable people can disagree on this. For example, the WDDD paper “gem5, GPGPU-Sim, McPAT, GPUWattch, "Your favorite simulator here" Considered Harmful, WDDD 2014” outlines the outright howlers that are presents in today’s widely used architecture simulators which in our opinion has created misplaced confidence in architecture simulators.
 
-		Referee 2
+**Q2: Why is there not a thorough related work section? Why does the increase on the critical path not affect the overall performance in case of TBC case study?**
 
-		Q2: Thorough related Work section? Why does the increase on the critical path not affect the overall performance?
+The related work section has been updated, although we have discovered that not much work has been done in development of an open-source RTL development especially of a GPGPU. To keep the flow of the paper easy to read, we feel it is best to include a related work at the beginning folded into the introduction (we have included a paragraph header related work). Our paper includes about 40 references - so we respectfully submit our paper does a scholarly and thorough treatment of the related work (albeit an unconventional organization eschewing a named related work section).
 
-		The related work section has been updated, although we have discovered that not much work has been done in development of an open-source RTL development especially of a GPGPU. To keep the flow of the paper easy to read, we feel it is best to include a related work at the beginning folded into the introduction (we have included a paragraph header related work). Our paper includes about 40 references - so we respectfully submit our paper does a scholarly and thorough treatment of the related work (albeit an unconventional organization eschewing a named related work section).
+Overall performance with TBC remained the same because while the critical paths increased, the number of cycles needed to complete workloads decreased. This has been clarified in the paper.
 
-		Overall performance with TBC remained the same because while the critical paths increased, the number of cycles needed to complete workloads decreased. This has been clarified in the paper.
+**Q3: How is "similar range" defined for CPI comparison to NVIDIA GPUs?**
 
-		We do not understand what “Shouldn’t RTL-simulation provide higher accuracy than the architectural simulation?” is asking.
-
-		Referee 3
-
-		Q3: How is "similar range" defined for CPI comparison to NVIDIA GPUs?
-
-		Similar range here means, that for the given workload the CPI numbers are not completely out-of-bound. We are able to reason out why MIAOW’s CPI for some workloads is close to NVIDIA GPU and for some 2x slower.
+Similar range here means, that for the given workload the CPI numbers are not completely out-of-bound. We are able to reason out why MIAOW’s CPI for some workloads is close to NVIDIA GPU and for some 2x slower.
 
 		Quantitatively we defined similar as 2X factor and our goal was to explain the differences. In our opinion, two different microarchitecture will be quite different and our goal is simply to make sure we are not totally off the rails.
 
