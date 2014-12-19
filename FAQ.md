@@ -139,7 +139,7 @@ Breakdown of power reports is as follows:
 *Functional Units
 
 		SIMF(Floating point units)- 67.6mW * 4 = 270.4mW    
-		SIMD(Integer units)- 				53.2mW * 4 = 212.8.4mW  
+		SIMD(Integer units)-        53.2mW * 4 = 212.8.4mW  
 		Scalar ALU- 								2.32mW   
 		Exec-												16.4mW								
 		LSU-												91.6mW								
