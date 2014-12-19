@@ -130,19 +130,18 @@ Breakdown of power reports is as follows:
 *Frontend (FQDS)
     
 		| Unit					    | Power (mW) |
-		|-------------------|:----------:|
-		|	Fetch Unit			  | 	7.21     |   
-		|	Wavepool				  |	: 49.9     |   
-		|	Decode					  |	:	6.54     |   
-		|	Issue						  |	:	39.3     |  
-		|	Instruction Queue |	:	8.28     |  
-		|-------------------|:----------:|
-		|	Total(FQDS)			  |	:	111.23   |  
+		|-------------------| ----------:|
+		|	Fetch Unit			  | 7.21     	 |   
+		|	Wavepool				  |	49.9       |   
+		|	Decode					  |	6.54       |   
+		|	Issue						  |	39.3       |  
+		|	Instruction Queue |	8.28       |  
+		|	Total(FQDS)			  |	111.23   	 |  
 
 *Functional Units
 
 		|           Unit					   |       Power (mW)    |
-		|----------------------------|:-------------------:|
+		|----------------------------| -------------------:|
 	  |	SIMF(Floating point units) | 67.6 * 4 = 270.4    |
 	  |	SIMD(Integer units)				 | 53.2 * 4 = 212.8.4  |
 	 	|	Scalar ALU								 | 2.32                |
