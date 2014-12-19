@@ -138,12 +138,12 @@ Breakdown of power reports is as follows:
 
 *Functional Units
 
-	  |	SIMF(Floating point units) | 67.6 * 4 = 270.4    |
-	  |	SIMD(Integer units)				 | 53.2 * 4 = 212.8.4  |
-	 	|	Scalar ALU								 | 2.32                |
-	 	|	Exec											 | 16.4								 |
-	 	|	LSU												 | 91.6								 |
-	 	|	Total (FU)								 | 593.52							 |
+		SIMF(Floating point units)- 67.6mW * 4 = 270.4mW    
+		SIMD(Integer units)- 				53.2mW * 4 = 212.8.4mW  
+		Scalar ALU- 								2.32mW   
+		Exec-												16.4mW								
+		LSU-												91.6mW								
+		Total (FU)-									593.52mW							
 
 			
 			RegFile													 144.3mW	
