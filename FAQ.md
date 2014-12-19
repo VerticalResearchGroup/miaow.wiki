@@ -129,12 +129,12 @@ Breakdown of power reports is as follows:
 
 *Frontend (FQDS)
     
-		|	Fetch Unit				| 7.21     	 |   
-		|	Wavepool					|	49.9       |   
-		|	Decode						|	6.54       |   
-		|	Issue							|	39.3       |  
-		|	Instruction Queue	|	8.28       |  
-		|	Total(FQDS)				|	111.23   	 |  
+		Fetch Unit- 7.21mW     	
+		Wavepool- 49.9mW         
+		Decode- 6.54mW          
+		Issue- 39.3mW       
+		Instruction Queue- 8.28mW         
+		Total(FQDS)- 111.23mW   	   
 
 *Functional Units
 
