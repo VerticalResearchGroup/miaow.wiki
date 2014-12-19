@@ -131,12 +131,12 @@ Breakdown of power reports is as follows:
     
 		| Unit					    | Power (mW) |
 		|-------------------| ----------:|
-		|	Fetch Unit			  | 7.21     	 |   
-		|	Wavepool				  |	49.9       |   
-		|	Decode					  |	6.54       |   
-		|	Issue						  |	39.3       |  
-		|	Instruction Queue |	8.28       |  
-		|	Total(FQDS)			  |	111.23   	 |  
+		|	Fetch Unit				| 7.21     	 |   
+		|	Wavepool					|	49.9       |   
+		|	Decode						|	6.54       |   
+		|	Issue							|	39.3       |  
+		|	Instruction Queue	|	8.28       |  
+		|	Total(FQDS)				|	111.23   	 |  
 
 *Functional Units
 
