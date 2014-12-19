@@ -124,37 +124,43 @@ Yes, the Rodinia suite do contain 64-bit floating point operations, and that is 
 
 **Other Comments:**
 
-*FQDS (Fetch Queue Decode Schedule) power number differences are due to MIAOW’s differing datapath. Breakdown of power reports is as follows:
-			Fetch Unit:		7.21mW
-			Wavepool:		49.9mW
-			Decode:		6.54mW
-			Issue:			39.3mW
-			Instruction Queue:	8.28mW
-			Total(FQDS):	111.23mW	
+*FQDS (Fetch Queue Decode Schedule) power number differences are due to MIAOW’s differing datapath. 
+Breakdown of power reports is as follows:
 
+*Frontend (FQDS)
 
-			Functional Units: 
-			SIMF(Floating point units):	67.6mW * 4 = 270.4mW
-			SIMD(Integer units): 		53.2mW * 4 = 212.8.4mW
-			Scalar ALU:			2.32mW
-			Exec:				16.4mW
-			LSU:				91.6mW
-			Total (FU):			593.52mW
+			Fetch Unit			 	: 7.21mW
+			Wavepool				 	: 49.9mW
+			Decode					 	:	6.54mW
+			Issue						 	:	39.3mW
+			Instruction Queue	:	8.28mW
+			Total(FQDS)			 	:	111.23mW	
 
-			Total CU: 849.09mW
+*Functional Units
+
+			SIMF(Floating point units)	:	67.6mW * 4 = 270.4mW
+			SIMD(Integer units)					:	53.2mW * 4 = 212.8.4mW
+			Scalar ALU									:	2.32mW
+			Exec												:	16.4mW
+			LSU													:	91.6mW
+			Total (FU)									:	593.52mW
+
+*RegFile													: 144.3mW	
+			
+		**Total CU	: 849.09mW**
 											
 *FO4 can be calculated trivially from the information available in the paper. We leave it up to readers that are interested in those numbers to perform it. Readers can use their own rule of thumb of 350lambda or 500lambda or something else.
 
-											*Explanation of how to load programs into MIAOW’s testing framework is more mentioned in detail in ‘how to use’ documentation on the wiki.
+*Explanation of how to load programs into MIAOW’s testing framework is more mentioned in detail in ‘how to use’ documentation on the wiki.
 
-											*The design decision section 2.5 is updated to reflect the limitations in choosing some design choices. Software compatibility part is enhanced in section 2.1. 
+*The design decision section 2.5 is updated to reflect the limitations in choosing some design choices. Software compatibility part is enhanced in section 2.1. 
 
-											*Some parts of Table VII are explained in details now.
+*Some parts of Table VII are explained in details now.
 
-											*As stated in the intro, one of the non-goals for MIAOW was trying to match performance with commercial GPUs. As such we have chosen not to perform performance analyses of the rodinia runs. They were used primarily for functional verification.
+*As stated in the intro, one of the non-goals for MIAOW was trying to match performance with commercial GPUs. As such we have chosen not to perform performance analyses of the rodinia runs. They were used primarily for functional verification.
 
-											* Explain tables and figures in more detail
-											Because of space limits this is the best we can do. We have improved the exposition to some extent and removed in table in this revision.
+* Explain tables and figures in more detail
+Because of space limits this is the best we can do. We have improved the exposition to some extent and removed in table in this revision.
 
 
 
