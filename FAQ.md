@@ -170,7 +170,6 @@ Breakdown of power reports is as follows:
 		RegFile										 - 144.3mW	
 		
 *
-
   	Total CU	- 849.09mW
 		CU + Local Cache modules: 1102mW ~ 1.1W
 
