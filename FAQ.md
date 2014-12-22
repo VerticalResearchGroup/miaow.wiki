@@ -145,10 +145,10 @@ Yes, the Rodinia suite do contain 64-bit floating point operations, and that is 
 
 **Other Comments:** 
 
-..*FQDS (Fetch Queue Decode Schedule) power number differences are due to MIAOW’s differing datapath. 
+* FQDS (Fetch Queue Decode Schedule) power number differences are due to MIAOW’s differing datapath. 
 Breakdown of power reports is as follows:
 
-* Frontend (FQDS)
+ _Frontend (FQDS)_
     
 		Fetch Unit         - 7.21mW     	
 		Wavepool           - 49.9mW         
@@ -157,7 +157,7 @@ Breakdown of power reports is as follows:
 		Instruction Queue  - 8.28mW         
 		Total(FQDS)        - 111.23mW   	   
 
-* Functional Units
+ _Functional Units_
 
 		SIMF(Floating point units) - 67.6mW * 4 = 270.4mW    
 		SIMD(Integer units)        - 53.2mW * 4 = 212.8.4mW  
@@ -170,23 +170,24 @@ Breakdown of power reports is as follows:
 		RegFile										 - 144.3mW	
 			
 **Total CU	- 849.09mW**
-											
-..*Explanation of how to load programs into MIAOW’s testing framework is more mentioned in detail in ‘how to use’ documentation on the wiki.
+CU + Local Cache modules: 1102mW ~ 1.1W
 
-The limitation of not reporting the PLI modules area/power has been added in the respective sections. Some of the design decision section 2.5 is updated to reflect the limitations. Software compatibility part is enhanced in section 2.1. 
+* Explanation of how to load programs into MIAOW’s testing framework is more mentioned in detail in ‘how to use’ documentation on the wiki.
 
-Some parts of Table VII are explained in detail now.
+* The limitation of not reporting the PLI modules area/power has been added in the respective sections. Some of the design decision section 2.5 is updated to reflect the limitations. Software compatibility part is enhanced in section 2.1. 
 
-Explain tables and figures in more detail-
+* Some parts of Table VII are explained in detail now.
+
+* Explain tables and figures in more detail-
 Because of space limits this is the best we can do. We have improved the exposition to some extent and removed in table in this revision.
 
-Explain how scalar registers of multiple wavefronts are mapped to the banked scalar register file-
+* Explain how scalar registers of multiple wavefronts are mapped to the banked scalar register file-
 Since, the issue bandwidth is one, each wavefront executing a scalar instruction would access the banked scalar register file based on its bank address. The banking of SGPR was mainly done for the ease in encoding for scalar instructions. 
 
-Epoch of Wavefronts-  Generally a group of wavefronts larger than the Workgroup size. Typically workgroup size is dependent on the SIMD or SIMF (Single Instruction Multiple Floating point values) units in a Compute Unit. But epoch generally is a term for 100 wavefronts samples and issued  to a CU.
+* Epoch of Wavefronts-  Generally a group of wavefronts larger than the Workgroup size. Typically workgroup size is dependent on the SIMD or SIMF (Single Instruction Multiple Floating point values) units in a Compute Unit. But epoch generally is a term for 100 wavefronts samples and issued  to a CU.
 
-Section 7, Fault injection case study mainly focuses to see if the injected gate fault transits to a real fault for the results -- So the simulation is run to completion for sampled 2000 runs.  All the AMD APP OpenCL benchmarks finishes in reasonable time. Rodinia applications with small input size takes a bit longer than the architectural simulators.  But, architecture simulator cannot capture how the gate level bit faults would affect the application output.
-`
+* Section 7, Fault injection case study mainly focuses to see if the injected gate fault transits to a real fault for the results -- So the simulation is run to completion for sampled 2000 runs.  All the AMD APP OpenCL benchmarks finishes in reasonable time. Rodinia applications with small input size takes a bit longer than the architectural simulators.  But, architecture simulator cannot capture how the gate level bit faults would affect the application output.
+
 
 
 
