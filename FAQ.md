@@ -166,6 +166,7 @@ Breakdown of power reports is as follows:
 		LSU                        - 91.6mW								
 		Total (FU)                 - 593.52mW
 		
+*		
 		RegFile										 - 144.3mW	
 			
 **Total CU	- 849.09mW**
