@@ -168,18 +168,15 @@ Breakdown of power reports is as follows:
 		
 *		
 		RegFile										 - 144.3mW	
-			
-**Total CU	- 849.09mW**
-CU + Local Cache modules: 1102mW ~ 1.1W
+		
+*
+
+  	Total CU	- 849.09mW
+		CU + Local Cache modules: 1102mW ~ 1.1W
 
 * Explanation of how to load programs into MIAOW’s testing framework is more mentioned in detail in ‘how to use’ documentation on the wiki.
 
 * The limitation of not reporting the PLI modules area/power has been added in the respective sections. Some of the design decision section 2.5 is updated to reflect the limitations. Software compatibility part is enhanced in section 2.1. 
-
-* Some parts of Table VII are explained in detail now.
-
-* Explain tables and figures in more detail-
-Because of space limits this is the best we can do. We have improved the exposition to some extent and removed in table in this revision.
 
 * Explain how scalar registers of multiple wavefronts are mapped to the banked scalar register file-
 Since, the issue bandwidth is one, each wavefront executing a scalar instruction would access the banked scalar register file based on its bank address. The banking of SGPR was mainly done for the ease in encoding for scalar instructions. 
