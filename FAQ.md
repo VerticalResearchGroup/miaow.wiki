@@ -169,9 +169,9 @@ Breakdown of power reports is as follows:
 *		
 		RegFile										 - 144.3mW	
 		
-*
-    Total CU	- 849.09mW
-		CU + Local Cache modules: 1102mW ~ 1.1W
+
+**Total CU	- 849.09mW**
+**CU + Local Cache modules: 1102mW ~ 1.1W**
 
 * Explanation of how to load programs into MIAOW’s testing framework is more mentioned in detail in ‘how to use’ documentation on the wiki.
 
