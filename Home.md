@@ -56,8 +56,8 @@ You can contact us via the email miaowgpu@cs.wisc.edu or participate in group di
 
 # Credits
 * Raghuraman Balasubramanian
-* Mario Paulo Drumond
 * Vinay Gangadhar
+* Mario Paulo Drumond
 * Ziliang Guo
 * Chen-Han Ho
 * Cherin Joseph
