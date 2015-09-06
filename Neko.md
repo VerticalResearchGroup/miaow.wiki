@@ -8,85 +8,78 @@ The other major limitation is that currently Neko does not possess a functioning
 
 Before attempting to synthesize Neko, one should have a passing familiarity with the Xilinx toolchain, otherwise one is likely to suffer some significant frustrations.
 
-The version of the Xilinx toolchain used is the ISE 14.7 family. The Vivado series had yet to mature sufficiently when the project began so the decision was made to rely on the known tools. A port to Vivado is feasible, though it will require some rework of the AXI interface used by the compute unit. Note that despite everything else with MIAOW having been done on Linux, due to the Xilinx toolchain's brittleness FPGA bringup was done on Windows 7. Windows 7 was specifically used because of additional breakages in the ISE toolchain in Windows 8 and later, breakages that are unlikely to be fixed now that Xilinx has shifted its focus to the Vivado toolchain.
+The current iteration of Neko requires Vivado 2015.1 at a minimum. It is also recommended that users remain on Windows 7 or 8/8.1 at this time.
 
 One final caveat is the reminder that the FPGA project is effectively an export of the repository source. If you make changes or fixes, make sure that they are also applied to the original repository source, otherwise they will get lost the next time you do a new export.
 ## Architecture
-Neko is composed of a Microblaze acting as the scheduling unit and memory controller and a MIAOW compute unit connected via the AXI slave burst interface. Control of the compute unit is via a series of command registers that are documented below.
+Neko is composed of a Microblaze acting as the scheduling unit and memory controller and a MIAOW compute unit connected via an AXI-lite interface. Control of the compute unit is via a series of command registers that are documented below.
 ## Command Registers
-The registers as exposed by the AXI slave burst interface are memory mapped based on how the FPGA is configured by the user. The following represent offsets from the start of whatever address range was reserved for the compute unit.
-### Address Space Regions
-The address space is broken up into distinct blocks to make it fairly intuitive what a register is for.
+The registers as exposed by the AXI slave burst interface are memory mapped based on how the FPGA is configured by the user. The following represent offsets from the start of whatever address range was reserved for the compute unit. At present the register addresses are somewhat haphazardly assigned. In the future a more coherent schema will likely be put together.
 
-Region | Base Address | Purpose
-----|------|----
-Control Interface | 0x00000000 | Control registers
-Program Interface | 0x00001000 | Program loading interface
-GPR Interface | 0x00002000 | Register file reading and writing interface
-PC Interface | 0x00003000 | Performance counter interface
-Misc Interface | 0x00004000 | Placeholder, used for testing as needed
 ### Control Interface
 The control interface is used to fill in the configuration values needed by the compute unit to actually execute a program. It is also how one starts execution of a kernel and determines when execution has been completed. The offsets are based on the region offsets specified above.
 
 Register | Address Offset | Purpose
 ----|------|----
-waveID | 0x00000000 | Wave ID
-baseVGPR | 0x00000004 | Starting address inside vector register file
-baseSGPR | 0x00000008 | Starting address inside scalar register file
-baseLDS | 0x0000000C | Starting address for memory operations
-waveCount | 0x00000010 | TODO: DOCUMENT
-pcStart | 0x00000014 | Starting value of program counter
-execute | 0x00000018 | Begin kernel execution
-resultsReady | 0x0000001C | Status indicating kernel completion
+Execute | 0x00000000 | Write to to begin kernel execution, read from to check for kernel completion
+Wave ID | 0x00000004 | Wave ID
+Base VGPR | 0x00000008 | Starting address inside vector register file
+Base SGPR | 0x0000000C | Starting address inside scalar register file
+Base LDS | 0x00000010 | Starting address for memory operations
+Wave Count | 0x00000014 | TODO: DOCUMENT
+PC Start | 0x00000018 | Starting value of program counter
 
 ### Program Interface
 To load a program, first set the address and then write the instruction. Writing a value to the instruction value register will automatically see it written to the address previously specified.
 
 Register | Address Offset | Purpose
 ----|------|----
-Instruction Value | 0x00000000 | Instruction to load
-Address Value | 0x00000004 | Address to load instruction to
+Instruction Address | 0x0000001C | Address to load instruction to
+Instruction Value | 0x0000001C | Instruction to load
 
 ### GPR Interface
-For testing purposes, the GPR interface provides the ability to fill in both the scalar and vector register files. For the scalar register file you have the ability to preload four 32bit words at a time to write out to a specific address. Via the same set of control registers you can also read out four 32bit words. Note that the addresses used must be aligned. Below is not just the control register offsets but also the commands one can perform on the register files.
+For testing purposes, the GPR interface provides the ability to fill in the scalar register file. The interface provides the ability to preload four 32bit words at a time to write out to a specific base address. Via the same set of control registers you can also read out four 32bit words. Note that the addresses used must be aligned. To read content from the register file, simply read from the data register addresses.
 
 Register | Address Offset | Purpose
 ----|------|----
-command | 0x00000000 | Command to execute
-quadBaseAddr | 0x00000004 | Starting address to issue quad command
-dataReg0 | 0x00000008 | First data register
-dataReg1 | 0x0000000C | Second data register
-dataReg2 | 0x00000010 | Third data register
-dataReg3 | 0x00000014 | Fourth data register
-
-### SGPR Commands
-
-Command | Value | Purpose
-----|------|----
-Quad Write | 0x00000001 | Write four words to register file
-Dual Write | 0x00000002 | Write two words to register file
+command | 0x00000028 | Writing to this address will trigger a write to the SGPR with the current address and data values
+quadBaseAddr | 0x0000002C | SGPR base address to use for next operation
+dataReg0 | 0x00000030 | First data register
+dataReg1 | 0x00000034 | Second data register
+dataReg2 | 0x00000038 | Third data register
+dataReg3 | 0x0000003C | Fourth data register
 
 ### PC Interface
 MIAOW has a series of hooks built into the compute unit for generating kernel execution traces. These hooks are exposed as performance counters in the Neko implementation. The performance counters have limited storage and for that reason the granularity at which they capture values can be controlled. The performance counters also only run when a kernel is being executed.
 
-**TODO: DOUBLECHECK PC COUNTER ADDRESSES**
+NOTE: The above is half lies, the intent is to implement granularity support but right now it only works on a per cycle basis for recording.
+
+NOTE: This interface is still undergoing development and will grow over time.
+
+Register | Address Offset | Purpose
+----|------|----
+Cycle Counter | 0x000000C0 | Cycles the current kernel has used to execute
+PC Value | 0x000000C4 | Current PC value
 
 ## Sources
 Because of the way Xilinx's toolchain works a distinct build process was added to the project's Makefile to create a copy of the Verilog files ready to use with them. Some of the differences include injecting additional includes and defines into the top of the copies made.  The command itself is more or less self-explanatory.
 
     make fpga
 
-This will create a directory called fpga_core whose contents will ultimately go into the verilog folder of the ISE project.
+This will create a directory called fpga_core whose contents will ultimately go into the verilog folder of the Vivado sources directory.
 
-## EDK
-The following is a guide to creating a Xilinx EDK project suitable for embedding MIAOW's compute unit into. Note that a few steps require manually editing files or copying content from the template files provided in the scripts/xilinx folder. Screenshots have been attached to help walk through the process.
+** WARNING: This section of the documentation is seeing heavy churn right now as we finalize a proper Vivado project. Our hope is to create a version that can be checked out and directly opened, but Vivado's unfriendliness with revision control may ultimately require manual bootstrapping of a project.
 
-* Create a new EDK project. Note for our purposes we are assuming this project is being built for the VC707 evaluation board. This is the only Xilinx board we support, primarily because none of the other ones have anywhere near enough logic to fit even the truncated compute unit that Neko represents. Make sure that you choose to create an AXI system as PLB is effectively deprecated.
+## Vivado
+The following is a guide to creating a Vivado project suitable for embedding MIAOW's compute unit into. Note that a few steps require manually editing files or copying content from the template files provided in the scripts/xilinx folder. Screenshots have been attached to help walk through the process.
 
+* Create a new Vivado project. Note for our purposes we are assuming this project is being built for the VC707 evaluation board. This is the only Xilinx board we support, primarily because it is the only development board we have access to that is large enough to support Neko. If one wishes to donate a VC709 board, please do get in touch with us at miaowgpu@cs.wisc.edu and we can talk.
+
+NOTE: Images need to be replaced.
 [[files/EDKStep1.png]]
 [[files/EDKStep2.png]]
 
-* Note that we run the system at 50MHz. This is both because attempts to synthesize MIAOW at 100 MHz results in timing violations and also because it makes life easier double clocking the block RAMs used for the register files.
+* Note that we run the system at 50MHz. This is both because attempts to synthesize MIAOW at 100 MHz results in timing violations.
 
 [[files/EDKStep3.png]]
 
