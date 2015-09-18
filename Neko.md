@@ -14,7 +14,7 @@ One final caveat is the reminder that the FPGA project is effectively an export 
 ## Architecture
 Neko is composed of a Microblaze acting as the scheduling unit and memory controller and a MIAOW compute unit connected via an AXI-lite interface. Control of the compute unit is via a series of command registers that are documented below.
 ## Command Registers
-The registers as exposed by the AXI slave burst interface are memory mapped based on how the FPGA is configured by the user. The following represent offsets from the start of whatever address range was reserved for the compute unit. At present the register addresses are somewhat haphazardly assigned. In the future a more coherent schema will likely be put together.
+The registers as exposed by the AXI-lite interface are memory mapped based on how the FPGA is configured by the user. The following represent offsets from the start of whatever address range was reserved for the compute unit. At present the register addresses are somewhat haphazardly assigned. In the future a more coherent schema will likely be put together.
 
 ### Control Interface
 The control interface is used to fill in the configuration values needed by the compute unit to actually execute a program. It is also how one starts execution of a kernel and determines when execution has been completed. The offsets are based on the region offsets specified above.
@@ -66,26 +66,34 @@ Because of the way Xilinx's toolchain works a distinct build process was added t
 
     make fpga
 
-This will create a directory called fpga_core whose contents will ultimately go into the verilog folder of the Vivado sources directory.
+This will create a directory called fpga_core whose contents will ultimately go into the source folder of the Vivado project directory.
 
 ** WARNING: This section of the documentation is seeing heavy churn right now as we finalize a proper Vivado project. Our hope is to create a version that can be checked out and directly opened, but Vivado's unfriendliness with revision control may ultimately require manual bootstrapping of a project.
 
 ## Vivado
 The following is a guide to creating a Vivado project suitable for embedding MIAOW's compute unit into. Note that a few steps require manually editing files or copying content from the template files provided in the scripts/xilinx folder. Screenshots have been attached to help walk through the process.
 
-* Create a new Vivado project. Note for our purposes we are assuming this project is being built for the VC707 evaluation board. This is the only Xilinx board we support, primarily because it is the only development board we have access to that is large enough to support Neko. If one wishes to donate a VC709 board, please do get in touch with us at miaowgpu@cs.wisc.edu and we can talk.
+* Create a new Vivado project. Note for our purposes we are assuming this project is being built for the VC707 evaluation board. This is the only Xilinx board we support, primarily because it is the only development board we have access to that is large enough to support Neko. If one wishes to donate a VC709 or VCU108 board, please do get in touch with us at miaowgpu@cs.wisc.edu and we can talk.
 
+The following images indicate the relevant options to select in the Vivado project creator.
 NOTE: Images need to be replaced.
 [[files/EDKStep1.png]]
 [[files/EDKStep2.png]]
 
 * Note that we run the system at 50MHz. This is both because attempts to synthesize MIAOW at 100 MHz results in timing violations.
 
+* At the same time, in the Board tab, change the Board Interface for CLK_IN1 to Custom instead of sys diff clock.
+
 [[files/EDKStep3.png]]
 
-* Once the EDK project is done you need to create an IP core. We recommend naming the IP core miaow just to save you the hassle of having to change a directory name in one of the helper templates in the scripts/xilinx folder.
+* The MicroBlaze template project as created by Vivado does not include a MIG for controlling the DDR3 memory on the VC707 board. This needs to be added manually. Do so with the IP adder but do not run block or connection automation just yet. Based off of the documentation in chapter 4 of Xilinx's UG898 the MIG needs to be what the external clock is connected to. Disconnect the input clock signal from the clock generator and connect it instead to the MIG as shown in the screenshot below. Then run block automation.
 
 [[files/IPCoreStep1.png]]
+
+* Note that out of sheer stubbornness Vivado might attempt to add another input clock and connect it to the MIG. If it does so, remove the new input clock and stick with the old sys_diff_clock signal and reconnect it to the MIG.
+
+* Now that the MIG configuration is complete you should see a ui_clk port on its block. Connect that to the clk_in1 port of the clocking wizard like so. After this run the connection automation. Once done, you will have the base MicroBlaze project that MIAOW will plug into.
+
 [[files/IPCoreStep2.png]]
 
 * The IP core currently uses the AXI burst interface for communicating with the Microblaze. Presently we keep the interface in slave mode.
