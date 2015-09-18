@@ -77,24 +77,26 @@ The following is a guide to creating a Vivado project suitable for embedding MIA
 
 The following images indicate the relevant options to select in the Vivado project creator.
 NOTE: Images need to be replaced.
-[[files/EDKStep1.png]]
-[[files/EDKStep2.png]]
+[[files/vivado_step_1.png]]
+[[files/vivado_step_2.png]]
+[[files/vivado_step_3.png]]
 
 * Note that we run the system at 50MHz. This is both because attempts to synthesize MIAOW at 100 MHz results in timing violations.
+[[files/vivado_step_4.png]]
 
 * At the same time, in the Board tab, change the Board Interface for CLK_IN1 to Custom instead of sys diff clock.
-
-[[files/EDKStep3.png]]
+[[files/vivado_step_5.png]]
 
 * The MicroBlaze template project as created by Vivado does not include a MIG for controlling the DDR3 memory on the VC707 board. This needs to be added manually. Do so with the IP adder but do not run block or connection automation just yet. Based off of the documentation in chapter 4 of Xilinx's UG898 the MIG needs to be what the external clock is connected to. Disconnect the input clock signal from the clock generator and connect it instead to the MIG as shown in the screenshot below. Then run block automation.
 
-[[files/IPCoreStep1.png]]
+[[files/vivado_step_6.png]]
 
 * Note that out of sheer stubbornness Vivado might attempt to add another input clock and connect it to the MIG. If it does so, remove the new input clock and stick with the old sys_diff_clock signal and reconnect it to the MIG.
 
 * Now that the MIG configuration is complete you should see a ui_clk port on its block. Connect that to the clk_in1 port of the clocking wizard like so. After this run the connection automation. Once done, you will have the base MicroBlaze project that MIAOW will plug into.
 
-[[files/IPCoreStep2.png]]
+[[files/vivado_step_7.png]]
+[[files/vivado_step_8.png]]
 
 * The IP core currently uses the AXI burst interface for communicating with the Microblaze. Presently we keep the interface in slave mode.
 
