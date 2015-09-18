@@ -98,6 +98,8 @@ NOTE: Images need to be replaced.
 [[files/vivado_step_7.png]]
 [[files/vivado_step_8.png]]
 
+**ALL STEPS BELOW THIS LINE ARE OUT OF DATE AND SHOULD NOT BE FOLLOWED**
+
 * The IP core currently uses the AXI burst interface for communicating with the Microblaze. Presently we keep the interface in slave mode.
 
 [[files/IPCoreStep3.png]]
