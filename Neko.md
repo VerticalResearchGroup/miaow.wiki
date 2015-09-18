@@ -98,6 +98,8 @@ NOTE: Images need to be replaced.
 [[files/vivado_step_7.png]]
 [[files/vivado_step_8.png]]
 
+The MIAOW compute unit is incorporated into the Vivado block design as a separate IP. For our purposes it is recommended that one view the following [tutorial](http://www.xilinx.com/training/vivado/creating-an-axi-peripheral-in-vivado.htm) from Xilinx to get a basic idea of how to create AXI peripherals.
+
 **ALL STEPS BELOW THIS LINE ARE OUT OF DATE AND SHOULD NOT BE FOLLOWED**
 
 * The IP core currently uses the AXI burst interface for communicating with the Microblaze. Presently we keep the interface in slave mode.
