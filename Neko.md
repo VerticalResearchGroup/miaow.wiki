@@ -105,7 +105,6 @@ NOTE: Images need to be replaced.
 * Once the IP is packaged, you can return to your original project. Add the path to the the IP repo in the IP settings in the block manager and then add in the AXI peripheral like so.
 
 [[files/vivado_step_9.png]]
-[[files/vivado_step_8.png]]
 
 * Run connection automation to get the AXI connections set up. All of the non-connected ports must be made external so that they can be hooked up to the compute unit. The method to instantiate the compute unit correctly is demonstrated in scripts/xilinx/base_microblaze_design_wrapper.vhd. Note that for this to work you need to create a HDL wrapper for the block design like shown in the following image.
 
