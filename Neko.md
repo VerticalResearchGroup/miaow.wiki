@@ -125,9 +125,21 @@ NOTE: Images need to be replaced.
 
 * Synthesize, implement, and generate a bitstream, wait for about two hours give or take depending on your computer, and assuming no bugs, you will have a working bitfile that you can program to the FPGA. Next is software support.
 
+## Xilinx SDK
+The following guide assumes a basic understanding of how to do things like export a Xilinx SDK project from Vivado and generating BSPs. Once this is done, create a hello world software project and replace the helloworld.c file with the main.c file located in src/xilinx_sdk. This template serves as the FPGA side of the software to control compute unit and dynamically load kernels to it. Before building make sure to regenerate the linker script, past experience has demonstrated that you need to do this manually otherwise the final bitfile will not be loadable onto the FPGA.
+
+## PC Code
+The other half of the code is in a separate repository located [here](https://github.com/VerticalResearchGroup/NekoPCFramework). This is a Windows application that communicates over serial to send both instructions and data to the FPGA in order to bootstrap a kernel. The only thing one needs to do to run a kernel is to replace the contents of the instr_mem and data_mem arrays with the respective instructions and data you desire. And of course change the COM_PORT define to whatever serial port Windows assigned the evaluation board.
+
+And that's it. If you have further questions on how to bootstrap Neko, please send them to miaowgpu@cs.wisc.edu and we'll get back to you as quickly as we can manage.
+
+## Future Work
+* Implement a proper memory interface for the compute unit to talk to the DDR3.
+* Implement support for PCIe.
+
 ## Xilinx Datasheets Used
-* PG162 AXI Master Burst
 * UG470 7 Series Config
 * UG472 7 Series Clocking
 * UG743 7 Series Memory Resources
-* UG761 AXI Reference Guide
+* UG898 Vivado Embedded Design
+* UG1037 Vivado AXI Reference Guide
