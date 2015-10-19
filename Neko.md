@@ -1,4 +1,4 @@
-**TODO: ADD BOOTSTRAPPING DOCUMENTATION**
+**TODO: Finish committing the rest of the code**
 ## Background
 As part of demonstrating the basic soundness and correctness of MIAOW's design, it was implemented onto a Virtex7 FPGA using the VC707 evaluation board. This variation is dubbed Neko and the following is a guide to bootstrapping and using it.
 
