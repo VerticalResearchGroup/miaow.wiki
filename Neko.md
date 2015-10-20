@@ -62,7 +62,7 @@ Cycle Counter | 0x000000C0 | Cycles the current kernel has used to execute
 PC Value | 0x000000C4 | Current PC value
 
 ## Sources
-Because of the way Xilinx's toolchain works a distinct build process was added to the project's Makefile to create a copy of the Verilog files ready to use with them. Some of the differences include injecting additional includes and defines into the top of the copies made.  The command itself is more or less self-explanatory.
+Because of the way Xilinx's toolchain works a distinct build process was added to the project's Makefile to create a copy of the Verilog files ready to use with them. Some of the differences include injecting additional includes and defines into the top of the copies made.  The command itself is more or less self-explanatory. Be sure to do this in the src/verilog/rtl directory.
 
     make fpga
 
