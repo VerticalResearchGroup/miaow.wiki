@@ -105,6 +105,8 @@ There are a couple of things we need to modify from the base block design.
 [[files/vivado_step_7.png]]
 [[files/vivado_step_8.png]]
 
+* As a final note, the peripheral_aresetn and clk_out1 signals must be attached to external output ports. You can do this by right clicking on their sources in the processor reset system and clocking wizard blocks respectively and choosing "Create Port" in the context menu that pops up. These signals are absolutely necessary as they drive the main reset and clock signals used throughout the compute unit.
+
 ### AXI Peripheral
 
 * The MIAOW compute unit is incorporated into the Vivado block design as a separate IP. For our purposes it is recommended that one view the following [tutorial](http://www.xilinx.com/training/vivado/creating-an-axi-peripheral-in-vivado.htm) from Xilinx to get a basic idea of how to create AXI peripherals.
