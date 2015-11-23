@@ -1,4 +1,3 @@
-**TODO: Finish committing the rest of the code**
 ## Background
 As part of demonstrating the basic soundness and correctness of MIAOW's design, it was implemented onto a Virtex7 FPGA using the VC707 evaluation board. This variation is dubbed Neko and the following is a guide to bootstrapping and using it.
 
@@ -54,6 +53,8 @@ MIAOW has a series of hooks built into the compute unit for generating kernel ex
 
 NOTE: The above is half lies, the intent is to implement granularity support but right now it only works on a per cycle basis for recording.
 
+NOTE: Performance counters were removed during the Vivado migration and the code that adds them back in has not yet been committed.
+
 NOTE: This interface is still undergoing development and will grow over time.
 
 Register | Address Offset | Purpose
@@ -67,8 +68,6 @@ Because of the way Xilinx's toolchain works a distinct build process was added t
     make fpga
 
 This will create a directory called fpga_core whose contents will ultimately go into the source folder of the Vivado project directory.
-
-** WARNING: This section of the documentation is seeing heavy churn right now as we finalize a proper Vivado project. Our hope is to create a version that can be checked out and directly opened, but Vivado's unfriendliness with revision control may ultimately require manual bootstrapping of a project.
 
 ## Vivado
 The following is a guide to creating a Vivado project suitable for embedding MIAOW's compute unit into. Note that a few steps require manually editing files or copying content from the template files provided in the scripts/xilinx folder. Screenshots have been attached to help walk through the process.
