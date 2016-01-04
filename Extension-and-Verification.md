@@ -6,7 +6,7 @@ The following are the steps for creating unit tests for newly added instructions
 
 1.  `cd $TOP_DIR/src/sw/siagen`   
 
-2. Open `siagen.c`. There are multiple subroutines for each set of instructions. For example, to add the scalar instruction `"waitcnt"` which is of type SOPP and has an opcode `0X0C`, modify the `initializeScalarAluOps` function. There are corresponding functions for each type of instruction.
+2. Open `siagen.cpp`. There are multiple subroutines for each set of instructions. For example, to add the scalar instruction `"waitcnt"` which is of type SOPP and has an opcode `0X0C`, add that instruction to the `sopp_ops` vector. There are corresponding vectors for each type of instruction.
 
   For further support or questions regarding this, please contact: miaowgpu@cs.wisc.edu or  miaowgpu@googlegroups.com
 
