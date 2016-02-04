@@ -41,7 +41,7 @@ The following are the steps for creating unit tests for newly added instructions
 5. The unit tests are generated in the same folder. Copy over them to `$TOP_DIR/src/sw/miaow_unit_tests` to generate reference (golden) traces using multi2sim.
 
 ### Generating Multi2Sim Traces
-Multi2Sim is the reference simulator used to generate the golden traces for unit tests and the benchmarks. MIAOW requires a modified version of multi2sim that can be acquired [here]([[files/m2s.zip]]). The three folders that are unzipped need to be placed within the src/sw directory.
+Multi2Sim is the reference simulator used to generate the golden traces for unit tests and the benchmarks. MIAOW requires a modified version of multi2sim that can be acquired [[here | files/m2s.zip]]. The three folders that are unzipped need to be placed within the src/sw directory.
 
 ##Workload Development
 
