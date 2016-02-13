@@ -55,7 +55,7 @@ The Golden Traces will be generated and placed within the `/src/sw/miaow_unit_te
 *     `data_*.mem` contains the data memory contents to initialize. 
 *     `instr_*.mem` contains the instruction memory contents to initialize. 
 *     `test_*` contains the Golden Trace. It includes: 
-     *     Assembly language program
+     *     Assembly language program, in order of execution
      *     Instruction memory location and HEX machine code for each assembly instruction
      *     Register content changes, for instructions that change the register contents
 
