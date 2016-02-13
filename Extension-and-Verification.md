@@ -50,6 +50,7 @@ In the `src/sw/common/` directory, make the `trace_parser.pl` file executable by
 Go to the folder `$TOP_DIR/src/sw/miaow_unit_tests` and run the `run` script by typing `./run`. Type `./run -h` for more running options specifying the specific tests to generate traces for, and the version of Multi2Sim to use. 
 
 The Golden Traces will be generated and placed within the `/src/sw/miaow_unit_tests/test_*/kernel_*/` directory for each test. 
+
 `config.txt` contains the test configuration. 
 *     The first line is `(# of kernels);(# of threads per kernel)`
 *     The second line is `(wavegroup ID);(wavefront ID);(# of wavefronts);(# of threads);(# of vector registers);(# scalar registers);(max # clock cycles);(contents of vector registers);(contents of scalar registers)`
