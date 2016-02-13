@@ -44,7 +44,9 @@ The following are the steps for creating unit tests for newly added instructions
 Multi2Sim is the reference simulator used to generate the golden traces for unit tests and the benchmarks. MIAOW requires a modified version of multi2sim that can be acquired [[here | files/m2s.zip]]. The three folders that are unzipped need to be placed within the src/sw directory.
 
 In the `multi2sim-4.*/bin/` directory, make the `m2s` file executable by running `chmod +x m2s`. 
+
 In the `src/sw/common/` directory, make the `trace_parser.pl` file executable by running `chmod +x trace_parser.pl`. 
+
 Go to the folder `$TOP_DIR/src/sw/miaow_unit_tests` and run the `run` script by typing `./run`. Type `./run -h` for more running options specifying the specific tests to generate traces for, and the version of Multi2Sim to use. 
 
 The Golden Traces will be generated and placed within the `/src/sw/miaow_unit_tests/test_*/kernel_*/` directory for each test. 
