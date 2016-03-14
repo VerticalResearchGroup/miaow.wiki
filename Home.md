@@ -31,6 +31,9 @@ MIAOW can be used under a variety of situations, some straightforward and others
 * [Architecture Overview](https://github.com/VerticalResearchGroup/miaow/wiki/Architecture-Overview)
 * [Frequently Asked Questions](https://github.com/VerticalResearchGroup/miaow/wiki/FAQ)
 
+## Detailed Architectural Descriptions
+* [Architecture] - Detailed description of the internal design of each module. This information is useful for understanding how modifications to MIAOW affects the entire pipeline.
+
 ## Usage
 The below documentation is organized based on complexity of the use case.
 
