@@ -4,7 +4,7 @@ The compute unit is composed of the following logical components, each performin
 
 [Wavepool]
 
-[Decode]
+[Decode](https://github.com/VerticalResearchGroup/miaow/wiki/Decode) - The decode module takes in an instruction provided to it by the wavepool and determines what resources are needed for it to execute.
 
 [Issue]
 
