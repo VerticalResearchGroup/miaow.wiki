@@ -20,4 +20,6 @@ The compute unit is composed of the following logical components, each performin
 
 [VGPR] - The vector general purpose register file is used for vector arithmetic operations.
 
+[RFA] - The register file arbitrator is designed to mediate access to the single write port possessed by the VGPR. It prioritizes access to the LSU as memory operations tend to be high latency and thus fulfilling them as quickly as possible permits progress on whichever wavefront was stalled on them.
+
 [LSU](https://github.com/VerticalResearchGroup/miaow/wiki/LSU) - The LSU deals with memory requests.
