@@ -20,4 +20,4 @@ The compute unit is composed of the following logical components, each performin
 
 [VGPR]
 
-[LSU]
+[LSU](https://github.com/VerticalResearchGroup/miaow/wiki/LSU)
