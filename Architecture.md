@@ -2,7 +2,7 @@ The compute unit is composed of the following logical components, each performin
 
 [Fetch] - The fetch retrieves instructions from the instruction memory and also acts as the interface between the compute unit and the outside world.
 
-[Wavepool] - The wavepool tracks the progress of instruction execution for up to 40 wavefronts running in the compute unit.
+[Wavepool](https://github.com/VerticalResearchGroup/miaow/wiki/Wavepool) - The wavepool tracks the progress of instruction execution for up to 40 wavefronts running in the compute unit.
 
 [Decode](https://github.com/VerticalResearchGroup/miaow/wiki/Decode) - The decode module takes in an instruction provided to it by the wavepool and determines what resources are needed for it to execute.
 
