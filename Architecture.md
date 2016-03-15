@@ -12,9 +12,9 @@ The compute unit is composed of the following logical components, each performin
 
 [SALU] - The scalar ALU is the one used to perform arithmetic operations for things like branch instructions.
 
-[SIMD] - The SIMD is a 16 wide integer vector ALU.
+[SIMD] - The SIMD is a 16 wide integer vector ALU. There are four of them in a full compute unit configuration.
 
-[SIMF] - The SIMF is a 16 wide floating point vector ALU.
+[SIMF] - The SIMF is a 16 wide floating point vector ALU. There are four of them in a full compute unit configuration.
 
 [SGPR] - The scalar general purpose register file is used for scalar arithmetic operations. It is also where constant data shared across multiple threads is stored.
 
