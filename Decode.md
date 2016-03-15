@@ -5,7 +5,10 @@ The decode module is responsible for determining what resources are needed for t
 Decoding of the instruction and generating the control signals is done by three modules, the decode_core, the flag_generator, and the reg_field_encoder.
 
 ## decode_core
-The decode_core performs the high level decoding of each instruction. The Southern Islands ISA breaks its instructions up into specific categories where instructions share encoding formats, so based on which type of instruction is observed things like register addresses and immediate values can be extracted the same location from all instructions of that type. Assuming that one is simply attempting to add a new instruction to an existing category of instructions, there should be no need to modify decode_core.
+The decode_core performs the high level decoding of each instruction. The Southern Islands ISA breaks its instructions up into specific categories where instructions share encoding formats, so based on which type of instruction is observed things like register addresses and immediate values can be extracted from the same bit locations from all instructions of that type. Assuming that one is simply attempting to add a new instruction to an existing category of instructions, there should be no need to modify decode_core.
 
 ## flag_generator
-The flag_generator performs the actual instruction specific decoding and thus provides an overview of the control signals that are propagated to the rest of the data path.
+The flag_generator performs the actual instruction specific decoding, determining what actual resources are required by each instruction. These include determining which registers are actually being used, whether any special condition codes are required, or if the instruction is a special flow control instruction. This information is encoded in a series of nets that are propagated to the issue unit.
+
+## reg_field_encoder
+The reg_field_encoder generates a register address that is properly offset into the region of the register file reserved for the wavefront the instruction belongs to. It also generates a few additional control values, indicating whether the register address in question refers to one of the wavefront state registers.
